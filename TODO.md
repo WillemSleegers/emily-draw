@@ -27,6 +27,21 @@ style, so they feel like one family. The icons and names already match.
 Schooltje is the example: its style is in the `schooltje` repo, in `SPEC.md`
 (LK-7, HOME-1) and `src/app.css`.
 
+What differs now (looked at on 2026-12-29):
+
+| | Schooltje | Kleurtje | Puzzeltjes |
+| --- | --- | --- | --- |
+| Background | cream `#fff4d6` | pink to blue gradient | cream `#fff4dc` |
+| Title | centred, a colour per letter | centred, gradient, pencil | left, brown, puzzle piece |
+| Font | rounded | Geist | rounded |
+| Tiles | 36 px corners, solid edge below | small corners, purple border, soft shadow | 28 px corners, soft shadow |
+| Dark lines and text | `#2b2d42` | black and grey | brown `#3b2a1a` |
+| Buttons | round, cream | square, white, grey border | round, white, shadow |
+| Icons | outlines | thin outlines (Lucide) | filled, a colour each (Phosphor) |
+| Way back | house | arrow | arrow, and a house in the puzzle |
+| Selected | n/a | blue | orange |
+| Language | Dutch | English | English |
+
 What to take over from Schooltje:
 
 - **Lines:** thick, rounded and dark (`#2b2d42`), with flat colour inside and few
@@ -49,6 +64,10 @@ Steps (a proposal; settle them with Willem before building):
 - [ ] Own simple shapes (`basic-shapes`): redraw them with the thick, rounded line.
       The detailed colouring pictures keep their own line art. Check region
       detection afterwards.
+- [ ] Dutch: the group headings ("Basic Shapes", "Coloring Bunny"), "Oops!", the
+      button labels and the page language.
+- [ ] One way back in all three apps: the house, top left.
+- [ ] Selected brush: the colour the three apps agree on, instead of blue.
 - [ ] Decide whether the paint colours stay as they are (more choice, stronger
       colours) or move towards the shared ones.
 
