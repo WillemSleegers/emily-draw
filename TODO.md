@@ -20,6 +20,38 @@ chip.
 
 ## Open
 
+### One style with Schooltje and Puzzeltjes
+
+Plan (Willem, 2026-12-29): Schooltje, Kleurtje and Puzzeltjes get the same
+style, so they feel like one family. The icons and names already match.
+Schooltje is the example: its style is in the `schooltje` repo, in `SPEC.md`
+(LK-7, HOME-1) and `src/app.css`.
+
+What to take over from Schooltje:
+
+- **Lines:** thick, rounded and dark (`#2b2d42`), with flat colour inside and few
+  details.
+- **Colours inside the lines, light and bright:** red `#ff8080`, orange `#ffbd7a`,
+  yellow `#ffd95a`, green `#7ddc97`, blue `#8fd0fa`, pink `#ffa8d5`, cream
+  `#ffeccb`, brown `#d9a77a`. No muted colours: tried in Schooltje and dropped.
+- **Start screen:** cream (`#fff4d6`), the name in big rounded letters, each in its
+  own colour, and white tiles with round corners (36 px) and a solid edge below
+  (`#e8d8b0`).
+- **Letters:** the rounded system font (`ui-rounded`, SF Pro Rounded).
+
+Steps (a proposal; settle them with Willem before building):
+
+- [ ] Picture chooser: cream instead of the gradient, the title in coloured letters,
+      the pictures on white tiles as in Schooltje.
+- [ ] Buttons and brush controls: replace the thin Lucide icons with thick, rounded
+      ones.
+- [ ] Rounded system font instead of Geist.
+- [ ] Own simple shapes (`basic-shapes`): redraw them with the thick, rounded line.
+      The detailed colouring pictures keep their own line art. Check region
+      detection afterwards.
+- [ ] Decide whether the paint colours stay as they are (more choice, stronger
+      colours) or move towards the shared ones.
+
 ### Drawing correctness
 
 - [ ] Soft brush blur is hard-clipped at region edges by the 0/255 mask alpha;

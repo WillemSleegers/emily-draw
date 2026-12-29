@@ -27,7 +27,7 @@ export default function ImageGallery({ groups, onSelect }: ImageGalleryProps) {
       {/* Header */}
       <div className="flex items-center justify-center gap-4">
         <h1 className="text-6xl font-bold bg-linear-to-r from-brand-accent via-brand to-primary bg-clip-text text-transparent">
-          Emily&apos;s
+          Kleurtje
         </h1>
         <PencilIcon className="size-16 text-brand" />
       </div>
