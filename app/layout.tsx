@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Emily Draw",
+  title: "Kleurtje",
   description: "A fun coloring book for kids",
 }
 

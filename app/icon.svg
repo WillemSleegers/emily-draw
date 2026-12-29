@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A crayon. One of a set with the icons of Schooltje and Puzzeltjes: thick, rounded dark lines and light colours, as the pictures in Schooltje. apple-icon.png and favicon.ico are rendered from it. -->
+  <rect width="512" height="512" fill="#ffeba6"/>
+  <g stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M150 398C128 446 178 462 214 436C246 412 270 424 262 442C256 466 300 462 328 440C350 424 372 430 378 442" fill="none" stroke="#ff8080"/>
+  <g transform="translate(222 306) rotate(218)">
+  <path d="M-40.6 0L-20.88 -66.7Q0 -84.1 20.88 -66.7L40.6 0Z" fill="#ff8080" stroke="#2b2d42"/>
+  <path d="M-58 0H58V196H-58Z" fill="#ff8080" stroke="#2b2d42"/>
+  <path d="M-58 48H58M-58 148H58" fill="none" stroke="#2b2d42"/>
+  </g>
+  </g>
+</svg>

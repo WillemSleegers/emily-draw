@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Emily Draw** is a digital coloring book application designed for young children (around 3 years old) to color images on touchscreen devices like iPads.
+**Kleurtje** (formerly Emily Draw; the repo is still `emily-draw`) is a digital coloring book application designed for young children (around 3 years old) to color images on touchscreen devices like iPads.
 
 ### Core Features
 

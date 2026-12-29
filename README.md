@@ -1,4 +1,4 @@
-# Emily Draw
+# Kleurtje
 
 A digital coloring book application designed for young children (around 3 years old) with intelligent "stay within the lines" functionality, built with Next.js and HTML Canvas.
 
