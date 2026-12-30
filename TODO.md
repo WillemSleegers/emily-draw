@@ -22,6 +22,10 @@ chip.
 
 ### One style with Schooltje and Puzzeltjes
 
+The style is now settled one part at a time for the three apps together; the list is in the `schooltje` repo,
+`TODO.md` ("One style"). Done here, approved (Willem, 2026-12-30): the start
+screen, with squares of 220 px (HOME-1), in one grid without headings.
+
 Built on 2026-12-30, settled with Willem first (mock-ups on the real screens); to approve on the iPad.
 The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 

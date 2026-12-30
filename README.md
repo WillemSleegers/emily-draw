@@ -135,7 +135,7 @@ lib/
 components/
   ├── Canvas.tsx             # Main drawing canvas with layer system
   ├── DrawingScreen.tsx      # Main drawing interface layout
-  ├── ImageGallery.tsx       # Picture chooser, grouped by set
+  ├── ImageGallery.tsx       # Picture chooser
   ├── OutlineOverlay.tsx     # Outline image overlay
   ├── ColorPicker.tsx        # Color selection component
   ├── BrushSettings.tsx      # Brush size/type/mode controls

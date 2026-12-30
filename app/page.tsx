@@ -65,78 +65,63 @@ import yarnCornerImage from "@/assets/images/coloring-bunny/yarn-corner.svg"
 
 import bulbasaurImage from "@/assets/images/pokemon/bulbasaur.png"
 
-const IMAGE_GROUPS = [
-  {
-    name: "Vormen",
-    images: [
-      { id: 1, name: "Cirkel", src: circleImage },
-      { id: 2, name: "Cirkels", src: circlesImage },
-      { id: 3, name: "Kruis", src: crossImage },
-      { id: 4, name: "Hart", src: heartImage },
-      { id: 5, name: "Vierkant", src: squareImage },
-      { id: 6, name: "Ster", src: starImage },
-      { id: 7, name: "Driehoek", src: triangleImage },
-    ],
-  },
-  {
-    name: "Dieren",
-    images: [
-      { id: 18, name: "80s Throwback", src: eightiesThrowbackImage },
-      { id: 19, name: "Acorn Shop", src: acornShopImage },
-      { id: 20, name: "Apple Harvest", src: appleHarvestImage },
-      { id: 21, name: "Autumn Antics", src: autumnAnticsImage },
-      { id: 22, name: "Bakery Corner", src: bakeryCornerImage },
-      { id: 23, name: "Bathroom Corner", src: bathroomCornerImage },
-      { id: 24, name: "Canoe Days", src: canoeDaysImage },
-      { id: 25, name: "Coffee Shop Corner", src: coffeeShopCornerImage },
-      { id: 26, name: "Coffee Treehouse Corner", src: coffeeTreehouseCornerImage },
-      { id: 27, name: "Cozy Magical Night", src: cozyMagicalNightImage },
-      { id: 28, name: "Cozy Seafood Corner", src: cozySeafoodCornerImage },
-      { id: 29, name: "Cute Bear Reading", src: cuteBearReadingImage },
-      { id: 30, name: "Cute Burger Corner", src: cuteBurgerCornerImage },
-      { id: 31, name: "Cute Cafe Corner", src: cuteCafeCornerImage },
-      { id: 32, name: "Cute Cupcake Corner", src: cuteCupcakeCornerImage },
-      { id: 33, name: "Cute Hat Making Corner", src: cuteHatMakingCornerImage },
-      { id: 34, name: "Cute Noodle Corner", src: cuteNoodleCornerImage },
-      { id: 35, name: "Easter Egg Fun", src: easterEggFunImage },
-      { id: 36, name: "Friends Roasting Marshmellows", src: friendsRoastingMarshmellosImage },
-      { id: 37, name: "Funfair Romance", src: funfairRomanceImage },
-      { id: 38, name: "Garden Snooze", src: gardenSnoozeImage },
-      { id: 39, name: "Gardening Sweethearts", src: gardeningSweetheartsImage },
-      { id: 40, name: "Homemade Lemonade", src: homemadeLemonadeImage },
-      { id: 41, name: "Honey Harvest", src: honeyHarvestImage },
-      { id: 42, name: "Hook Line and Snuggle", src: hookLineAndSnuggleImage },
-      { id: 43, name: "Living Room Scene", src: livingRoomSceneImage },
-      { id: 44, name: "Meadow Stroll Sweethearts", src: meadowStrollSweetheartsImage },
-      { id: 45, name: "Natural Spring", src: naturalSpringImage },
-      { id: 46, name: "Nutmeg's Autumn Hideaway", src: nutmegsAutumnHideawayImage },
-      { id: 47, name: "Pumpkin Soup Stall", src: pumpkinSoupStallImage },
-      { id: 48, name: "Pumpkin Tree House", src: pumpkinTreeHouseImage },
-      { id: 49, name: "Reading Nook", src: readingNookImage },
-      { id: 50, name: "Row-mance on the Pond", src: rowManceOnThePondImage },
-      { id: 51, name: "Shell and Shine", src: shellAndShineImage },
-      { id: 52, name: "Spooky Corner", src: spookyCornerImage },
-      { id: 53, name: "Spring Clean", src: springCleanImage },
-      { id: 54, name: "Spring Cleaning", src: springCleaningImage },
-      { id: 55, name: "Springtime Schoolyard", src: springtimeSchoolyardImage },
-      { id: 56, name: "Study Break Sanctuary", src: studyBreakSanctuaryImage },
-      { id: 57, name: "Swing into Fall", src: swingIntoFallImage },
-      { id: 58, name: "Tea Time Capybara Friends", src: teaTimeCapybaraFriendsImage },
-      { id: 59, name: "Toy Shop Corner", src: toyShopCornerImage },
-      { id: 60, name: "Turtle Spa", src: turtleSpaImage },
-      { id: 61, name: "Woodland Picnic Party", src: woodlandPicnicPartyImage },
-      { id: 62, name: "Yarn Corner", src: yarnCornerImage },
-    ],
-  },
-  {
-    name: "Pokémon",
-    images: [
-      { id: 63, name: "Bulbasaur", src: bulbasaurImage },
-    ],
-  },
+const IMAGES = [
+  { id: 1, name: "Cirkel", src: circleImage },
+  { id: 2, name: "Cirkels", src: circlesImage },
+  { id: 3, name: "Kruis", src: crossImage },
+  { id: 4, name: "Hart", src: heartImage },
+  { id: 5, name: "Vierkant", src: squareImage },
+  { id: 6, name: "Ster", src: starImage },
+  { id: 7, name: "Driehoek", src: triangleImage },
+  { id: 18, name: "80s Throwback", src: eightiesThrowbackImage },
+  { id: 19, name: "Acorn Shop", src: acornShopImage },
+  { id: 20, name: "Apple Harvest", src: appleHarvestImage },
+  { id: 21, name: "Autumn Antics", src: autumnAnticsImage },
+  { id: 22, name: "Bakery Corner", src: bakeryCornerImage },
+  { id: 23, name: "Bathroom Corner", src: bathroomCornerImage },
+  { id: 24, name: "Canoe Days", src: canoeDaysImage },
+  { id: 25, name: "Coffee Shop Corner", src: coffeeShopCornerImage },
+  { id: 26, name: "Coffee Treehouse Corner", src: coffeeTreehouseCornerImage },
+  { id: 27, name: "Cozy Magical Night", src: cozyMagicalNightImage },
+  { id: 28, name: "Cozy Seafood Corner", src: cozySeafoodCornerImage },
+  { id: 29, name: "Cute Bear Reading", src: cuteBearReadingImage },
+  { id: 30, name: "Cute Burger Corner", src: cuteBurgerCornerImage },
+  { id: 31, name: "Cute Cafe Corner", src: cuteCafeCornerImage },
+  { id: 32, name: "Cute Cupcake Corner", src: cuteCupcakeCornerImage },
+  { id: 33, name: "Cute Hat Making Corner", src: cuteHatMakingCornerImage },
+  { id: 34, name: "Cute Noodle Corner", src: cuteNoodleCornerImage },
+  { id: 35, name: "Easter Egg Fun", src: easterEggFunImage },
+  { id: 36, name: "Friends Roasting Marshmellows", src: friendsRoastingMarshmellosImage },
+  { id: 37, name: "Funfair Romance", src: funfairRomanceImage },
+  { id: 38, name: "Garden Snooze", src: gardenSnoozeImage },
+  { id: 39, name: "Gardening Sweethearts", src: gardeningSweetheartsImage },
+  { id: 40, name: "Homemade Lemonade", src: homemadeLemonadeImage },
+  { id: 41, name: "Honey Harvest", src: honeyHarvestImage },
+  { id: 42, name: "Hook Line and Snuggle", src: hookLineAndSnuggleImage },
+  { id: 43, name: "Living Room Scene", src: livingRoomSceneImage },
+  { id: 44, name: "Meadow Stroll Sweethearts", src: meadowStrollSweetheartsImage },
+  { id: 45, name: "Natural Spring", src: naturalSpringImage },
+  { id: 46, name: "Nutmeg's Autumn Hideaway", src: nutmegsAutumnHideawayImage },
+  { id: 47, name: "Pumpkin Soup Stall", src: pumpkinSoupStallImage },
+  { id: 48, name: "Pumpkin Tree House", src: pumpkinTreeHouseImage },
+  { id: 49, name: "Reading Nook", src: readingNookImage },
+  { id: 50, name: "Row-mance on the Pond", src: rowManceOnThePondImage },
+  { id: 51, name: "Shell and Shine", src: shellAndShineImage },
+  { id: 52, name: "Spooky Corner", src: spookyCornerImage },
+  { id: 53, name: "Spring Clean", src: springCleanImage },
+  { id: 54, name: "Spring Cleaning", src: springCleaningImage },
+  { id: 55, name: "Springtime Schoolyard", src: springtimeSchoolyardImage },
+  { id: 56, name: "Study Break Sanctuary", src: studyBreakSanctuaryImage },
+  { id: 57, name: "Swing into Fall", src: swingIntoFallImage },
+  { id: 58, name: "Tea Time Capybara Friends", src: teaTimeCapybaraFriendsImage },
+  { id: 59, name: "Toy Shop Corner", src: toyShopCornerImage },
+  { id: 60, name: "Turtle Spa", src: turtleSpaImage },
+  { id: 61, name: "Woodland Picnic Party", src: woodlandPicnicPartyImage },
+  { id: 62, name: "Yarn Corner", src: yarnCornerImage },
+  { id: 63, name: "Bulbasaur", src: bulbasaurImage },
 ]
 
-type ImageOption = (typeof IMAGE_GROUPS)[0]["images"][0]
+type ImageOption = (typeof IMAGES)[0]
 
 export default function Home() {
   const [selectedImage, setSelectedImage] = useState<ImageOption | null>(null)
@@ -210,7 +195,7 @@ export default function Home() {
   // Show image gallery
   return (
     <div className="h-full overflow-hidden">
-      <ImageGallery groups={IMAGE_GROUPS} onSelect={handleImageSelect} />
+      <ImageGallery images={IMAGES} onSelect={handleImageSelect} />
     </div>
   )
 }

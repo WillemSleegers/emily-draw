@@ -52,7 +52,7 @@ pnpm lint
   - `page.tsx` - Home page component with image selection
   - `globals.css` - Global styles with Tailwind v4 and theme configuration
 - `/components` - React components
-  - `ImageGallery.tsx` - Picture chooser, grouped by set
+  - `ImageGallery.tsx` - Picture chooser
   - `DrawingScreen.tsx` - Main drawing interface, reflowing between portrait and landscape
   - `Canvas.tsx` - Drawing canvas with region-locked painting logic
   - `OutlineOverlay.tsx` - Overlay that displays the outline image on top of canvas
