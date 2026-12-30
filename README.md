@@ -8,7 +8,7 @@ A digital coloring book application designed for young children (around 3 years 
 - **Stay-within-lines toggle**: Switch between region-locked drawing and free drawing modes
 - **Edge gap elimination**: Global pointer tracking ensures strokes reach canvas edges with no gaps
 - **Apple Pencil optimized**: Touch event fallback ensures reliable quick taps and strokes on iPad
-- **Child-friendly UI**: Large square buttons with visual-only indicators (no text labels)
+- **Child-friendly UI**: Large round buttons with visual-only indicators (no text labels)
 - **Touch-optimized**: Designed for iPad and touchscreen devices with proper touch-action handling
 - **Multiple brush controls**: Three sizes (small, medium, large) and two types (solid, soft blur effect)
 - **Simple color picker**: Easy color selection interface with visual feedback
@@ -67,8 +67,8 @@ Instead of checking region boundaries on every pointer move, we pre-generate sep
 #### 4. **Stay-Within-Lines Toggle**
 
 Two drawing modes with simple visual toggle:
-- **Region-locked mode** (Shapes icon): Layer-based drawing with clipping
-- **Free drawing mode** (Pencil icon): Draw anywhere on canvas
+- **Region-locked mode** (filled heart): Layer-based drawing with clipping
+- **Free drawing mode** (scribbled heart): Draw anywhere on canvas
 
 Allows children to color precisely within lines or experiment freely.
 
@@ -130,7 +130,7 @@ lib/
   ├── processImage.ts        # Image processing pipeline
   ├── saveDrawing.ts         # Export artwork (Web Share on iPad, download elsewhere)
   ├── canvasUtils.ts         # Coordinate conversion
-  └── constants.ts           # Thresholds, brush sizes, shared styling
+  └── constants.ts           # Thresholds, brush sizes
 
 components/
   ├── Canvas.tsx             # Main drawing canvas with layer system
@@ -141,11 +141,14 @@ components/
   ├── BrushSettings.tsx      # Brush size/type/mode controls
   ├── LoadingScreen.tsx      # Wordless loading state
   ├── ErrorScreen.tsx        # Wordless failure state
-  ├── ErrorBoundary.tsx      # Catches render errors, shows ErrorScreen
-  └── ui/                    # shadcn/ui components
+  └── ErrorBoundary.tsx      # Catches render errors, shows ErrorScreen
+
+look/                        # Shared with Schooltje and Puzzeltjes
+  ├── colours.ts             # The colours
+  └── Icon.tsx               # The icons
 
 app/
-  ├── layout.tsx             # Root layout with Geist font
+  ├── layout.tsx             # Root layout
   ├── page.tsx               # Home page with image selection
   └── globals.css            # Global styles with Tailwind v4
 ```
@@ -169,7 +172,7 @@ and open the dev server over the LAN.
 - **Next.js 16** with App Router and Turbopack
 - **React 19.2**
 - **TypeScript** (strict mode)
-- **Tailwind CSS v4** with OKLCH color space
+- **Tailwind CSS v4**
 - **HTML Canvas API** for drawing and pixel manipulation
 
 ## Device Compatibility

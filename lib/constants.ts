@@ -27,7 +27,3 @@ export const BRUSH_SIZES = {
   medium: 50,
   large: 100,
 } as const
-
-// Shared UI styling
-export const APP_BACKGROUND_GRADIENT =
-  "bg-gradient-to-br from-brand-accent-subtle via-brand-subtle to-primary-subtle"

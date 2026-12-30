@@ -67,19 +67,19 @@ import bulbasaurImage from "@/assets/images/pokemon/bulbasaur.png"
 
 const IMAGE_GROUPS = [
   {
-    name: "Basic Shapes",
+    name: "Vormen",
     images: [
-      { id: 1, name: "Circle", src: circleImage },
-      { id: 2, name: "Circles", src: circlesImage },
-      { id: 3, name: "Cross", src: crossImage },
-      { id: 4, name: "Heart", src: heartImage },
-      { id: 5, name: "Square", src: squareImage },
-      { id: 6, name: "Star", src: starImage },
-      { id: 7, name: "Triangle", src: triangleImage },
+      { id: 1, name: "Cirkel", src: circleImage },
+      { id: 2, name: "Cirkels", src: circlesImage },
+      { id: 3, name: "Kruis", src: crossImage },
+      { id: 4, name: "Hart", src: heartImage },
+      { id: 5, name: "Vierkant", src: squareImage },
+      { id: 6, name: "Ster", src: starImage },
+      { id: 7, name: "Driehoek", src: triangleImage },
     ],
   },
   {
-    name: "Coloring Bunny",
+    name: "Dieren",
     images: [
       { id: 18, name: "80s Throwback", src: eightiesThrowbackImage },
       { id: 19, name: "Acorn Shop", src: acornShopImage },

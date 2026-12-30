@@ -19,47 +19,41 @@ import {
   playColorNote,
   playUiSound,
 } from "@/lib/sound"
-import {
-  ArrowBigLeftIcon,
-  Undo2Icon,
-  Redo2Icon,
-  Trash2Icon,
-  DownloadIcon,
-  Volume2Icon,
-  VolumeXIcon,
-} from "lucide-react"
-import { Button } from "./ui/button"
-import { APP_BACKGROUND_GRADIENT } from "@/lib/constants"
+import { Icon, type IconName } from "@/look/Icon"
 
 interface DrawingScreenProps {
   data: ProcessedImageData
   onBack: () => void
 }
 
-/** One large square icon button, sized for a small finger. */
+/**
+ * One round button: solid, with a white icon (LK-8 in Schooltje's SPEC.md).
+ * The colour is set as text colour too, for the holes in the icon.
+ */
 function ToolButton({
-  icon: Icon,
+  icon,
+  color,
   label,
   onClick,
   disabled,
-  hoverBorder = "hover:border-primary",
+  className = "",
 }: {
-  icon: typeof ArrowBigLeftIcon
+  icon: IconName
+  color: string
   label: string
   onClick: () => void
   disabled?: boolean
-  hoverBorder?: string
+  className?: string
 }) {
   return (
-    <Button
-      variant="outline"
+    <button
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`shrink-0 size-20 rounded-xl border-4 border-border bg-card disabled:opacity-40 disabled:cursor-not-allowed ${hoverBorder}`}
+      className={`grid place-items-center shrink-0 size-(--tool) rounded-full bg-current ${color} ${className}`}
     >
-      <Icon className="size-8" />
-    </Button>
+      <Icon name={icon} className="w-[62%]" />
+    </button>
   )
 }
 
@@ -128,87 +122,78 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
     setCanRedo(canvasRef.current?.canRedo() ?? false)
   }
 
-  // One definition, rendered in both the landscape column and the portrait row.
-  const toolbar = (
-    <>
-      <ToolButton icon={ArrowBigLeftIcon} label="Back to pictures" onClick={onBack} />
-      <ToolButton
-        icon={Undo2Icon}
-        label="Undo"
-        onClick={() => {
-          canvasRef.current?.undo()
-          playUiSound("undo")
-        }}
-        disabled={!canUndo}
-      />
-      <ToolButton
-        icon={Redo2Icon}
-        label="Redo"
-        onClick={() => {
-          canvasRef.current?.redo()
-          playUiSound("redo")
-        }}
-        disabled={!canRedo}
-      />
-      <ToolButton
-        icon={Trash2Icon}
-        label="Clear the picture"
-        onClick={() => {
-          canvasRef.current?.clear()
-          setIsEraser(false) // nothing left to erase
-          playUiSound("clear")
-        }}
-        hoverBorder="hover:border-destructive"
-      />
-      <ToolButton
-        icon={DownloadIcon}
-        label="Save the picture"
-        onClick={handleSave}
-        hoverBorder="hover:border-success"
-      />
-      <ToolButton
-        icon={muted ? VolumeXIcon : Volume2Icon}
-        label={muted ? "Turn sound on" : "Turn sound off"}
-        onClick={toggleMuted}
-      />
-    </>
-  )
-
-  const brushSettings = (
-    <BrushSettings
-      size={brushSize}
-      onSizeChange={setBrushSize}
-      brushType={brushType}
-      onBrushTypeChange={handleBrushTypeChange}
-      isEraser={isEraser}
-      onEraserChange={setIsEraser}
-      stayWithinLines={stayWithinLines}
-      onStayWithinLinesChange={setStayWithinLines}
-    />
-  )
-
   return (
-    <div
-      className={`flex portrait:flex-col landscape:flex-row gap-4 h-full w-full touch-none landscape:justify-center p-4 ${APP_BACKGROUND_GRADIENT}`}
-    >
-      {/* Landscape: tools in a left column, brush settings in their own column */}
-      <div className="shrink-0 portrait:hidden landscape:flex flex-col gap-4">
-        {toolbar}
-      </div>
-      <div className="shrink-0 portrait:hidden landscape:flex flex-col flex-wrap h-full gap-4">
-        {brushSettings}
+    <div className="drawing flex portrait:flex-col landscape:justify-center gap-3.5 h-full w-full p-3.5 bg-white touch-none">
+      {/* The house stands apart from the rest, so it isn't tapped by accident:
+          it drops the drawing. */}
+      <div className="flex shrink-0 gap-3.5 landscape:flex-col">
+        <ToolButton
+          icon="house"
+          color="text-deep-blue"
+          label="Terug naar de platen"
+          onClick={onBack}
+          className="portrait:mr-auto landscape:mb-auto"
+        />
+        <ToolButton
+          icon="undo"
+          color="text-deep-pink"
+          label="Ongedaan maken"
+          onClick={() => {
+            canvasRef.current?.undo()
+            playUiSound("undo")
+          }}
+          disabled={!canUndo}
+        />
+        <ToolButton
+          icon="redo"
+          color="text-deep-pink"
+          label="Opnieuw doen"
+          onClick={() => {
+            canvasRef.current?.redo()
+            playUiSound("redo")
+          }}
+          disabled={!canRedo}
+        />
+        <ToolButton
+          icon="bin"
+          color="text-red"
+          label="Alles wissen"
+          onClick={() => {
+            canvasRef.current?.clear()
+            setIsEraser(false) // nothing left to erase
+            playUiSound("clear")
+          }}
+        />
+        <ToolButton
+          icon="save"
+          color="text-deep-green"
+          label="Tekening bewaren"
+          onClick={handleSave}
+        />
+        <ToolButton
+          icon={muted ? "sound-off" : "sound"}
+          color="text-setting"
+          label={muted ? "Geluid aan" : "Geluid uit"}
+          onClick={toggleMuted}
+        />
       </div>
 
-      {/* Portrait: tools and brush settings share one row above the canvas */}
-      <div className="shrink-0 portrait:flex landscape:hidden flex-row gap-4 w-full overflow-x-auto touch-pan-x justify-between">
-        <div className="flex gap-4">{toolbar}</div>
-        {brushSettings}
-      </div>
+      <BrushSettings
+        size={brushSize}
+        onSizeChange={setBrushSize}
+        brushType={brushType}
+        onBrushTypeChange={handleBrushTypeChange}
+        isEraser={isEraser}
+        onEraserChange={setIsEraser}
+        stayWithinLines={stayWithinLines}
+        onStayWithinLinesChange={setStayWithinLines}
+      />
 
-      {/* Canvas (grows to fill available space) */}
-      <div className="aspect-square flex items-center justify-center overflow-hidden">
+      {/* The picture: as large as fits in what the buttons leave free. Nothing
+          may lie on top of it. */}
+      <div className="@container-size grid place-items-center shrink aspect-square portrait:order-2 portrait:w-full portrait:min-h-0 landscape:h-full landscape:min-w-0">
         <div
-          className="relative portrait:w-full portrait:max-h-full landscape:h-full landscape:max-w-full border-4 border-border rounded-2xl overflow-hidden"
+          className="relative w-[min(100cqw,100cqh)] border-5 border-edge rounded-[28px] overflow-hidden"
           style={{ aspectRatio: `${canvasWidth} / ${canvasHeight}` }}
         >
           <Canvas
@@ -232,10 +217,7 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
         </div>
       </div>
 
-      {/* Color picker - Right column in landscape, bottom row in portrait */}
-      <div className="shrink-0 landscape:h-full">
-        <ColorPicker selectedColor={fillColor} onColorChange={handleColorChange} />
-      </div>
+      <ColorPicker selectedColor={fillColor} onColorChange={handleColorChange} />
     </div>
   )
 }

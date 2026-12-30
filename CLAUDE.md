@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Region-Locked Drawing**: Intelligent stay-within-the-lines functionality that automatically detects bounded regions in outline images and prevents coloring outside them
 - **Apple Pencil Optimized**: Touch event fallback system ensures reliable drawing with Apple Pencil on iPad, even during quick taps and short strokes
 - **Touch-Optimized**: Designed primarily for iPad/touchscreen use with large, easy-to-tap controls and proper touch-action handling
-- **Child-Friendly UI**: Large square buttons with visual-only indicators (no text labels) for brush size and type selection
+- **Child-Friendly UI**: Large round buttons with visual-only indicators (no text labels) for brush size and type selection
 - **Brush Controls**:
   - Three brush sizes (small, medium, large)
   - Two brush types (solid, soft with blur effect)
@@ -24,7 +24,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Technical Stack
 
-This is a Next.js 16 application using the App Router, TypeScript, and Tailwind CSS v4. The project is configured with shadcn/ui components using the "New York" style variant.
+This is a Next.js 16 application using the App Router, TypeScript, and Tailwind CSS v4.
 
 Package manager: **pnpm** (`packageManager` is pinned in `package.json`; pnpm-only settings such as `overrides` live in `pnpm-workspace.yaml`, since pnpm 11 no longer reads the `pnpm` field of `package.json`).
 
@@ -43,13 +43,12 @@ pnpm lint
 - **React**: v19.2, with the React Compiler enabled (`reactCompiler: true`) - prefer it over manual `useMemo`/`useCallback`
 - **TypeScript**: Strict mode enabled (target: ES2017)
 - **Styling**: Tailwind CSS v4 with PostCSS
-- **UI Components**: shadcn/ui (New York style) with lucide-react icons
-- **Design System**: CSS variables with light/dark mode support using OKLCH color space
+- **Look**: shared with Schooltje and Puzzeltjes - colours in `look/colours.ts`, icons in `look/Icon.tsx`
 
 ### Project Structure
 
 - `/app` - Next.js App Router pages and layouts
-  - `layout.tsx` - Root layout with Geist font configuration
+  - `layout.tsx` - Root layout
   - `page.tsx` - Home page component with image selection
   - `globals.css` - Global styles with Tailwind v4 and theme configuration
 - `/components` - React components
@@ -61,7 +60,9 @@ pnpm lint
   - `BrushSettings.tsx` - Brush size and type controls (child-friendly buttons)
   - `LoadingScreen.tsx` / `ErrorScreen.tsx` - Wordless loading and failure states
   - `ErrorBoundary.tsx` - Catches render errors and shows `ErrorScreen`
-  - `ui/` - shadcn/ui components
+- `/look` - The style shared with Schooltje and Puzzeltjes
+  - `colours.ts` - Every colour (paint colours are in `ColorPicker.tsx`)
+  - `Icon.tsx` - The icon set
 - `/lib` - Core utilities and algorithms
   - `layerGeneration.ts` - Generate drawable layers from regions with native clipping
   - `regionDetection.ts` - Region detection using a flat-typed-array flood fill
@@ -72,7 +73,6 @@ pnpm lint
   - `sound.ts` - Synthesised drawing sounds, mute state, and audio unlock on first gesture
   - `color.ts` - Hex to HSL conversion (picks each colour's note)
   - `constants.ts` - Application-wide constants (brush sizes, thresholds, etc.)
-  - `utils.ts` - General utilities including `cn()` helper
 - `/assets` - Static assets
   - `/images` - Coloring book outline images, square SVG (and PNG), imported statically in `app/page.tsx`
 
@@ -81,18 +81,18 @@ pnpm lint
 The project uses `@/*` alias pointing to the root directory:
 
 - `@/components` - UI components
-- `@/lib/utils` - Utility functions
-- `@/hooks` - React hooks
+- `@/lib` - Utilities and algorithms
+- `@/look` - Colours and icons
 
 ## Styling Approach
 
-The project uses Tailwind CSS v4 with a custom theme configuration:
+Tailwind CSS v4. The three apps Schooltje, Kleurtje and Puzzeltjes share one style; the rules are in
+the `schooltje` repo, `SPEC.md` (LK-3, LK-7, LK-8, HOME-1).
 
-- **Color System**: Uses OKLCH color space for better perceptual uniformity
-- **Theme Variables**: CSS custom properties defined in `app/globals.css`
-- **Dark Mode**: Implemented via `.dark` class with full color variable overrides
-- **Animations**: Includes `tw-animate-css` package for additional animations
-- **Component Styling**: Use the `cn()` utility from `@/lib/utils` to merge class names with `clsx` and `tailwind-merge`
+- **Colours**: `look/colours.ts`, and the same ones as theme variables in `app/globals.css`. No other
+  colours in the interface.
+- **No dark lines** in the interface: flat, rounded shapes. The colouring pictures do have them.
+- **Text** is Dutch, also the `aria-label`s.
 
 ## UI/UX Design Principles for Children
 
@@ -100,39 +100,23 @@ The project uses Tailwind CSS v4 with a custom theme configuration:
 
 ### Core Principles
 
-1. **Large Touch Targets**: All interactive elements should be large enough for small fingers to tap accurately (minimum 80px / `h-20` for buttons)
+1. **Large Touch Targets**: All interactive elements should be large enough for small fingers to tap accurately (80px for tools, 72px for settings, smaller only where the screen is)
 2. **Visual-Only Interface**: Avoid text labels - use visual indicators only (icons, colors, shapes, sizes)
-3. **Simple Color Coding**: Use color to indicate state (e.g., blue highlight for selected buttons)
+3. **Simple Color Coding**: Use color to indicate state (a blue ring is what is chosen)
 4. **Immediate Feedback**: Provide clear visual feedback on interaction (scale effects, color changes)
-5. **Square Buttons**: Use square (`aspect-square`) buttons instead of rectangular for consistency and easier targeting
+5. **Round Buttons**: Solid circles with a white icon, as in Schooltje and Puzzeltjes
 6. **Minimal Cognitive Load**: Keep interfaces simple with only essential controls visible
 7. **Touch-Optimized**: Use `touch-none` on canvas areas to prevent scrolling/zooming during drawing
-8. **Separate Control Groups**: Use distinct bordered containers to visually separate different control types
+8. **Separate Control Groups**: Use space to separate different control types
 
 ### Design Patterns
 
-- Button states: Selected items use `bg-blue-500 border-blue-600 scale-105`
-- Spacing: Use generous gaps (`gap-3`, `gap-4`) between interactive elements
-- Borders: Thick borders (`border-4`) for visual clarity
-- Rounded corners: `rounded-xl` or `rounded-2xl` for friendly appearance
-- Shadow: `shadow-xl` for depth and emphasis on important containers
-
-## shadcn/ui Integration
-
-The project is configured for shadcn/ui components:
-
-```json
-{
-  "style": "new-york",
-  "rsc": true,
-  "iconLibrary": "lucide",
-  "baseColor": "neutral"
-}
-```
-
-Add new components using: `npx shadcn@latest add <component-name>`
-
-Components will be added to `@/components/ui` with proper path aliases already configured.
+- Tools: a solid circle with a white icon - blue for home, red for clearing, green for saving, pink for
+  undo and redo
+- Settings (brushes, sound): the same, in neutral grey (`text-setting`)
+- Chosen colour or setting: a blue ring (the `chosen` class)
+- Tiles: white, `rounded-[36px]`, with a solid edge below and no soft shadow
+- Nothing lies on top of the picture; the button sizes are worked out in `.drawing` in `app/globals.css`
 
 ## Important Implementation Details
 

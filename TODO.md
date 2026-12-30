@@ -22,52 +22,33 @@ chip.
 
 ### One style with Schooltje and Puzzeltjes
 
-Plan (Willem, 2026-12-29): Schooltje, Kleurtje and Puzzeltjes get the same
-style, so they feel like one family. The icons and names already match.
-Schooltje is the example: its style is in the `schooltje` repo, in `SPEC.md`
-(LK-7, HOME-1) and `src/app.css`.
+Built on 2026-12-30, settled with Willem first (mock-ups on the real screens); to approve on the iPad.
+The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 
-What differs now (looked at on 2026-12-29):
+- No dark lines in the interface: flat, rounded shapes in the shared colours (`look/colours.ts`). The
+  pictures keep theirs: they are what is coloured in, and region detection needs them.
+- Buttons are solid circles with a white icon, as in Schooltje since 2026-12-30 (cream ones were in the
+  first mock-ups). Blue is home, red clears, green saves, pink undoes and redoes.
+- Settings (the brushes, the eraser, inside the lines or anywhere, sound) are neutral grey `#8d93a1`: pink
+  everywhere was too much (Willem).
+- Chosen: a blue ring, round a brush and round a colour, as in Puzzeltjes (Willem). Sand, cream, a dark dot,
+  and a bigger button were the other options. The solid brush, the soft brush and the eraser are one choice.
+- The house is top left, apart from the rest, so it isn't tapped by accident (Willem).
+- Icons (`look/Icon.tsx`): Schooltje's set, `pencil` (loading) and `sad` from Puzzeltjes, and seven new ones: redo,
+  sound-off, bin, save (a picture with an arrow), eraser, inside and outside (hearts). Lucide is gone, and
+  so are the shadcn/ui parts, which nothing used any more.
+- Nothing lies on the picture. Upright the brushes have their own row below it; they used to fall off
+  the screen.
+- The chooser is cream with white tiles, the drawing screen white. All text in Dutch, and the rounded system font.
 
-| | Schooltje | Kleurtje | Puzzeltjes |
-| --- | --- | --- | --- |
-| Background | cream `#fff4d6` | pink to blue gradient | cream `#fff4dc` |
-| Title | centred, a colour per letter | centred, gradient, pencil | left, brown, puzzle piece |
-| Font | rounded | Geist | rounded |
-| Tiles | 36 px corners, solid edge below | small corners, purple border, soft shadow | 28 px corners, soft shadow |
-| Dark lines and text | `#2b2d42` | black and grey | brown `#3b2a1a` |
-| Buttons | round, cream | square, white, grey border | round, white, shadow |
-| Icons | outlines | thin outlines (Lucide) | filled, a colour each (Phosphor) |
-| Way back | house | arrow | arrow, and a house in the puzzle |
-| Selected | n/a | blue | orange |
-| Language | Dutch | English | English |
+Still to do:
 
-What to take over from Schooltje:
-
-- **Lines:** thick, rounded and dark (`#2b2d42`), with flat colour inside and few
-  details.
-- **Colours inside the lines, light and bright:** red `#ff8080`, orange `#ffbd7a`,
-  yellow `#ffd95a`, green `#7ddc97`, blue `#8fd0fa`, pink `#ffa8d5`, cream
-  `#ffeccb`, brown `#d9a77a`. No muted colours: tried in Schooltje and dropped.
-- **Start screen:** cream (`#fff4d6`), the name in big rounded letters, each in its
-  own colour, and white tiles with round corners (36 px) and a solid edge below
-  (`#e8d8b0`).
-- **Letters:** the rounded system font (`ui-rounded`, SF Pro Rounded).
-
-Steps (a proposal; settle them with Willem before building):
-
-- [ ] Picture chooser: cream instead of the gradient, the title in coloured letters,
-      the pictures on white tiles as in Schooltje.
-- [ ] Buttons and brush controls: replace the thin Lucide icons with thick, rounded
-      ones.
-- [ ] Rounded system font instead of Geist.
-- [ ] Own simple shapes (`basic-shapes`): redraw them with the thick, rounded line.
-      The detailed colouring pictures keep their own line art. Check region
+- [ ] Approve it on the iPad.
+- [ ] Take the seven new icons over in Schooltje's `Icon.tsx`, and write in LK-3 what chosen looks like here and
+      that settings are neutral grey.
+- [ ] The home-screen icon still has dark lines: redraw it together with those of Schooltje and Puzzeltjes.
+- [ ] Own simple shapes (`basic-shapes`): redraw them with a thick, rounded line. Check region
       detection afterwards.
-- [ ] Dutch: the group headings ("Basic Shapes", "Coloring Bunny"), "Oops!", the
-      button labels and the page language.
-- [ ] One way back in all three apps: the house, top left.
-- [ ] Selected brush: the colour the three apps agree on, instead of blue.
 - [ ] Decide whether the paint colours stay as they are (more choice, stronger
       colours) or move towards the shared ones.
 

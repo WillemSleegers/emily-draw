@@ -1,7 +1,5 @@
 import Image, { StaticImageData } from "next/image"
-import { Button } from "./ui/button"
-import { PencilIcon } from "lucide-react"
-import { APP_BACKGROUND_GRADIENT } from "@/lib/constants"
+import { FESTIVE } from "@/look/colours"
 
 interface ImageOption {
   id: number
@@ -21,35 +19,41 @@ interface ImageGalleryProps {
 
 export default function ImageGallery({ groups, onSelect }: ImageGalleryProps) {
   return (
-    <div
-      className={`flex flex-col gap-8 p-8 h-full overflow-y-auto ${APP_BACKGROUND_GRADIENT}`}
-    >
-      {/* Header */}
-      <div className="flex items-center justify-center gap-4">
-        <h1 className="text-6xl font-bold bg-linear-to-r from-brand-accent via-brand to-primary bg-clip-text text-transparent">
-          Kleurtje
-        </h1>
-        <PencilIcon className="size-16 text-brand" />
-      </div>
+    <div className="h-full overflow-y-auto px-6 pt-6 pb-10 bg-cream">
+      <h1
+        aria-label="Kleurtje"
+        className="title text-center text-[clamp(36px,10vw,92px)] font-extrabold tracking-[2px] leading-[1.1]"
+      >
+        {[..."Kleurtje"].map((letter, index) => (
+          <span key={index} style={{ color: FESTIVE[index % FESTIVE.length] }}>
+            {letter}
+          </span>
+        ))}
+      </h1>
 
-      {/* Groups */}
       {groups.map((group) => (
-        <div key={group.name} className="flex flex-col gap-4">
-          <h2 className="text-3xl font-bold text-foreground/70">{group.name}</h2>
-          <div className="flex flex-wrap gap-8 justify-center">
+        <section key={group.name} className="mt-11">
+          <h2 className="mb-4 ml-1.5 text-3xl font-extrabold">{group.name}</h2>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(210px,calc(50%-10px)),1fr))] gap-x-5 gap-y-7">
             {group.images.map((image, index) => (
-              <Button
+              <button
                 key={image.id}
-                variant={"outline"}
                 onClick={() => onSelect(image)}
-                aria-label={`Color ${image.name}`}
-                className="size-auto h-auto p-2 border-4 border-brand-border hover:border-brand-accent-border hover:scale-105 transition-all shadow-lg hover:shadow-xl bg-card"
+                aria-label={image.name}
+                className="aspect-square p-3.5 rounded-[36px] bg-white shadow-[0_8px_0_var(--color-edge)]"
               >
-                <Image src={image.src} alt={image.name} width={200} height={200} priority={index === 0} />
-              </Button>
+                <Image
+                  src={image.src}
+                  alt=""
+                  width={200}
+                  height={200}
+                  priority={index === 0}
+                  className="size-full rounded-[22px] object-contain"
+                />
+              </button>
             ))}
           </div>
-        </div>
+        </section>
       ))}
     </div>
   )

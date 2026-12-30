@@ -1,7 +1,7 @@
 "use client"
 
-import { ShapesIcon, PencilIcon, EraserIcon } from "lucide-react"
 import { BRUSH_SIZES } from "@/lib/constants"
+import { Icon } from "@/look/Icon"
 
 export type BrushType = "solid" | "soft"
 export type BrushSize = "small" | "medium" | "large"
@@ -17,21 +17,11 @@ interface BrushSettingsProps {
   onStayWithinLinesChange: (value: boolean) => void
 }
 
-/** A bordered container that stacks its buttons along the short axis. */
-function ToolGroup({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex portrait:flex-row landscape:flex-col gap-3 p-2 bg-card rounded-xl border-4 border-border portrait:h-20 landscape:w-20 items-center">
-      {children}
-    </div>
-  )
-}
-
 /**
- * One square option button. `selected` is both the visual state and the
- * accessible state - these are the app's only labels, since a three-year-old
- * can't read.
+ * One setting: a neutral round button, with a blue ring when it is chosen.
+ * `selected` is both the visual state and the accessible state.
  */
-function ToggleButton({
+function Option({
   selected,
   onClick,
   label,
@@ -47,33 +37,32 @@ function ToggleButton({
       onClick={onClick}
       aria-label={label}
       aria-pressed={selected}
-      className={`h-14 aspect-square rounded-xl border-4 flex items-center justify-center transition-all ${
-        selected
-          ? "bg-primary border-primary scale-105"
-          : "bg-card border-border hover:border-primary"
-      }`}
+      className={`grid place-items-center shrink-0 size-(--option) rounded-full bg-current text-setting ${selected ? "chosen" : ""}`}
     >
       {children}
     </button>
   )
 }
 
-/** The dot preview inside a brush-size / brush-type button. */
-function Dot({ px, selected, soft }: { px: number; selected: boolean; soft?: boolean }) {
+/** Options that belong together. */
+function Group({ children }: { children: React.ReactNode }) {
+  return <div className="flex gap-4 landscape:flex-col">{children}</div>
+}
+
+/** The dot on a brush-size / brush-type button; `size` is its share of the button. */
+function Dot({ size, soft }: { size: `${number}%`; soft?: boolean }) {
   return (
-    <div
-      className={`rounded-full ${soft ? "blur-sm" : ""} ${
-        selected ? "bg-primary-foreground" : "bg-foreground"
-      }`}
-      style={{ width: px, height: px }}
+    <span
+      className={`aspect-square rounded-full bg-white ${soft ? "blur-[5px]" : ""}`}
+      style={{ width: size }}
     />
   )
 }
 
-const SIZE_OPTIONS: { value: BrushSize; previewPx: number; label: string }[] = [
-  { value: "small", previewPx: 12, label: "Small brush" },
-  { value: "medium", previewPx: 20, label: "Medium brush" },
-  { value: "large", previewPx: 32, label: "Big brush" },
+const SIZE_OPTIONS: { value: BrushSize; dot: `${number}%`; label: string }[] = [
+  { value: "small", dot: "17%", label: "Klein penseel" },
+  { value: "medium", dot: "30%", label: "Gewoon penseel" },
+  { value: "large", dot: "50%", label: "Groot penseel" },
 ]
 
 export default function BrushSettings({
@@ -87,72 +76,61 @@ export default function BrushSettings({
   onStayWithinLinesChange,
 }: BrushSettingsProps) {
   return (
-    <div className="flex portrait:contents landscape:flex-col landscape:flex-wrap gap-4">
-      <ToolGroup>
-        {SIZE_OPTIONS.map(({ value, previewPx, label }) => (
-          <ToggleButton
+    <div className="flex shrink-0 justify-between portrait:order-3 portrait:px-1 portrait:pt-1 landscape:flex-col landscape:py-1">
+      <Group>
+        {SIZE_OPTIONS.map(({ value, dot, label }) => (
+          <Option
             key={value}
             selected={size === value}
             onClick={() => onSizeChange(value)}
             label={label}
           >
-            <Dot px={previewPx} selected={size === value} />
-          </ToggleButton>
+            <Dot size={dot} />
+          </Option>
         ))}
-      </ToolGroup>
+      </Group>
 
-      <ToolGroup>
-        <ToggleButton
-          selected={brushType === "solid"}
+      {/* What the finger does: one of the three is chosen. */}
+      <Group>
+        <Option
+          selected={brushType === "solid" && !isEraser}
           onClick={() => onBrushTypeChange("solid")}
-          label="Solid brush"
+          label="Dekkend penseel"
         >
-          <Dot px={24} selected={brushType === "solid"} />
-        </ToggleButton>
-        <ToggleButton
-          selected={brushType === "soft"}
+          <Dot size="42%" />
+        </Option>
+        <Option
+          selected={brushType === "soft" && !isEraser}
           onClick={() => onBrushTypeChange("soft")}
-          label="Soft brush"
+          label="Zacht penseel"
         >
-          <Dot px={24} selected={brushType === "soft"} soft />
-        </ToggleButton>
-      </ToolGroup>
-
-      <ToolGroup>
-        <ToggleButton
+          <Dot size="47%" soft />
+        </Option>
+        <Option
           selected={isEraser}
           onClick={() => onEraserChange(!isEraser)}
-          label="Eraser"
+          label="Gum"
         >
-          <EraserIcon
-            className={isEraser ? "text-primary-foreground" : "text-foreground"}
-            size={24}
-          />
-        </ToggleButton>
-      </ToolGroup>
+          <Icon name="eraser" className="w-[62%]" />
+        </Option>
+      </Group>
 
-      <ToolGroup>
-        <ToggleButton
+      <Group>
+        <Option
           selected={stayWithinLines}
           onClick={() => onStayWithinLinesChange(true)}
-          label="Stay inside the lines"
+          label="Binnen de lijntjes"
         >
-          <ShapesIcon
-            className={stayWithinLines ? "text-primary-foreground" : "text-foreground"}
-            size={32}
-          />
-        </ToggleButton>
-        <ToggleButton
+          <Icon name="inside" className="w-[62%]" />
+        </Option>
+        <Option
           selected={!stayWithinLines}
           onClick={() => onStayWithinLinesChange(false)}
-          label="Draw anywhere"
+          label="Overal tekenen"
         >
-          <PencilIcon
-            className={!stayWithinLines ? "text-primary-foreground" : "text-foreground"}
-            size={32}
-          />
-        </ToggleButton>
-      </ToolGroup>
+          <Icon name="outside" className="w-[62%]" />
+        </Option>
+      </Group>
     </div>
   )
 }
