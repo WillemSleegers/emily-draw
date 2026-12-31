@@ -57,7 +57,7 @@ The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 
 Still to do:
 
-- [ ] The home-screen icon still has dark lines: redraw it together with those of Schooltje and Puzzeltjes.
+- [x] The home-screen icon: flat, on cream, as those of Schooltje and Puzzeltjes (Willem, 2026-12-31).
 - [ ] Own simple shapes (`basic-shapes`): redraw them with a thick, rounded line. Check region
       detection afterwards.
 - [ ] Decide whether the paint colours stay as they are (more choice, stronger
