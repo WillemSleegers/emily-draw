@@ -47,22 +47,185 @@
   outline-offset: 3px;
 }
 
-/* A brush that isn't chosen: cream, with its icon in blue. */
-.idle svg [fill="#ffffff"] {
-  fill: var(--color-deep-blue);
-  stroke: var(--color-deep-blue);
+/* The solid edge below, the same 8px as the tiles on the start screen: the drawing, the tray and
+   the round buttons, and the crayons, which follow their own shape. */
+.tile,
+.raised {
+  box-shadow: 0 8px 0 var(--color-edge);
+}
+.crayon {
+  filter: drop-shadow(0 8px 0 var(--color-edge));
 }
 
-/* The brushes, the eraser and inside the lines: 76px, as the other buttons and as in Schooltje
-   and Puzzeltjes (LK-8), or as large as fits 5 side by side (or below each other), with
-   their gaps, and at least 28px before the last. */
+/* The drawing screen on an iPad: the tools on the left, in four groups spread over the height, the
+   picture in the middle and the colours on the right. */
 .drawing {
-  --side: 100vw;
-  --option: min(76px, (var(--side) - 102px) / 5);
+  --option: 76px;
+  --crayon: clamp(60px, 8.5dvh, 68px);
+  display: flex;
+  gap: 14px;
 }
-@media (orientation: landscape) {
+.tools {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+.actions {
+  display: flex;
+  gap: 14px;
+}
+.picture {
+  flex: 1;
+  min-width: 0;
+  /* Room for its edge. */
+  padding-bottom: 8px;
+}
+.paints {
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  margin-bottom: 8px;
+}
+
+/* The crayons and the eraser stick out from the edge of the screen, with their point at the end of
+   the button; `--in` is how much less far one sticks out that isn't chosen. All four are as easy
+   to tap, also the thin one. */
+.brushes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: -16px;
+}
+.crayon {
+  --in: 56px;
+  position: relative;
+  height: var(--crayon);
+  overflow: hidden;
+}
+.crayon svg {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  height: var(--crayon);
+  max-width: none;
+  transform-origin: 0 0;
+  transform: translateX(calc(var(--in) * -1)) translate(-100%, -50%);
+  transition: transform 0.18s ease-out;
+}
+.crayon[aria-pressed="true"],
+.crayon:active {
+  --in: 0px;
+}
+button.crayon:active:not(:disabled) {
+  transform: none;
+}
+
+@media (orientation: portrait) and (min-width: 700px) {
+  .actions {
+    flex-direction: column;
+  }
+  .crayon:not([aria-pressed="true"], :active) {
+    --in: 32px;
+  }
+}
+
+/* A phone has no room for that. Upright, from top to bottom: the house and undo and save, the
+   picture, the crayons, which stand in the tray, the colours. On its side the same from left to
+   right. The crayons and the button for the lines are as large as fits 5 in a row. */
+@media (max-width: 699px), (max-height: 599px) {
+  .drawing {
+    --option: min(76px, (var(--side) - 102px) / 5);
+    --crayon: var(--option);
+    display: grid;
+  }
+  .tools {
+    display: contents;
+  }
+  .house,
+  .brushes {
+    place-self: start;
+  }
+  .actions,
+  .lines {
+    place-self: end;
+  }
+  .brushes {
+    margin-left: 0;
+    gap: 6px;
+  }
+  .crayon:not([aria-pressed="true"], :active) {
+    --in: 22px;
+  }
+}
+@media (max-width: 699px) and (orientation: portrait), (max-height: 599px) and (orientation: portrait) {
+  .drawing {
+    --side: 100vw;
+    grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  }
+  .house,
+  .actions {
+    grid-area: 1 / 1;
+  }
+  .picture {
+    grid-area: 2 / 1;
+  }
+  .brushes,
+  .lines {
+    grid-area: 3 / 1;
+  }
+  .brushes {
+    flex-direction: row;
+    margin: 0 0 -14px 16px;
+  }
+  .crayon {
+    width: var(--crayon);
+    height: 84px;
+  }
+  .crayon svg {
+    top: 0;
+    left: 50%;
+    transform: translateY(var(--in)) rotate(-90deg) translate(-100%, -50%);
+  }
+  .paints {
+    grid-area: 4 / 1;
+    flex-direction: row;
+    overflow: auto hidden;
+  }
+}
+@media (max-width: 699px) and (orientation: landscape), (max-height: 599px) and (orientation: landscape) {
   .drawing {
     --side: 100dvh;
+    grid-template: minmax(0, 1fr) / auto minmax(0, calc(100dvh - 32px)) auto auto;
+    justify-content: center;
+  }
+  .actions {
+    flex-direction: column;
+  }
+  .house,
+  .actions {
+    grid-area: 1 / 1;
+  }
+  .picture {
+    grid-area: 1 / 2;
+  }
+  .brushes,
+  .lines {
+    grid-area: 1 / 3;
+  }
+  .brushes {
+    margin: 16px -14px 0 0;
+  }
+  .crayon {
+    width: 84px;
+  }
+  .crayon svg {
+    left: 0;
+    transform: translateX(var(--in)) scaleX(-1) translate(-100%, -50%);
+  }
+  .paints {
+    grid-area: 1 / 4;
   }
 }
 

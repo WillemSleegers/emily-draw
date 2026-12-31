@@ -1,6 +1,6 @@
 "use client"
 
-import { hexToHsl } from "@/lib/color"
+import { isPale } from "@/lib/color"
 
 interface ColorPickerProps {
   selectedColor: string
@@ -68,18 +68,15 @@ const COLORS = [
   { name: "Zwart", value: "#000000" },
 ]
 
-/** So light that it would vanish on the white page. */
-const isPale = (color: string) => hexToHsl(color).l >= 0.9
-
-/** One row of colours (portrait) or one column (landscape), which scrolls. */
+/** One column of colours, or on an upright phone one row, which scrolls. */
 export default function ColorPicker({
   selectedColor,
   onColorChange,
 }: ColorPickerProps) {
   return (
-    // A cream tray, as the target's box in Schooltje and the board in Puzzeltjes, with the
-    // drawing's corners. With this gap a colour is cut off at the end: there are more.
-    <div className="flex gap-3 shrink-0 p-4 rounded-[28px] bg-cream portrait:overflow-x-auto landscape:flex-col landscape:overflow-y-auto">
+    // A white tray, a tile as the drawing. With this gap a colour is cut off at the end: there
+    // are more.
+    <div className="paints flex gap-3 p-4 rounded-[28px] bg-white tile">
       {COLORS.map((color) => {
         const isSelected = selectedColor === color.value
         return (

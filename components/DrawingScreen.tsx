@@ -39,7 +39,7 @@ function ToolButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`grid place-items-center shrink-0 size-19 rounded-full bg-current ${color}`}
+      className={`grid place-items-center shrink-0 size-19 rounded-full bg-current raised ${color}`}
     >
       <Icon name={icon} className="w-[62%]" />
     </button>
@@ -99,16 +99,28 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
   }
 
   return (
-    <div className="drawing flex portrait:flex-col landscape:justify-center portrait:justify-between gap-3.5 h-full w-full p-4 bg-white touch-none">
-      {/* The house stands apart, so it isn't tapped by accident: it drops the drawing. */}
-      <div className="flex shrink-0 justify-between landscape:flex-col">
-        <ToolButton
-          icon="house"
-          color="text-deep-blue"
-          label="Terug naar de platen"
-          onClick={onBack}
+    // Where each part stands is worked out in app/globals.css, under .drawing.
+    <div className="drawing h-full w-full p-4 bg-cream touch-none">
+      <div className="tools">
+        {/* The house stands apart, so it isn't tapped by accident: it drops the drawing. */}
+        <div className="house">
+          <ToolButton
+            icon="house"
+            color="text-deep-blue"
+            label="Terug naar de platen"
+            onClick={onBack}
+          />
+        </div>
+        <BrushSettings
+          size={brushSize}
+          onSizeChange={handleSizeChange}
+          color={fillColor}
+          isEraser={isEraser}
+          onEraser={() => setIsEraser(true)}
+          stayWithinLines={stayWithinLines}
+          onStayWithinLinesChange={setStayWithinLines}
         />
-        <div className="flex gap-3.5 landscape:flex-col">
+        <div className="actions">
           <ToolButton
             icon="undo"
             color="text-deep-blue"
@@ -130,9 +142,9 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
 
       {/* The picture: as large as fits in what the buttons leave free. Nothing
           may lie on top of it. */}
-      <div className="@container-size grid place-items-center shrink aspect-square portrait:w-full portrait:min-h-0 landscape:h-full landscape:min-w-0">
+      <div className="picture @container-size grid place-items-center">
         <div
-          className="relative w-[min(100cqw,100cqh)] border-5 border-cream rounded-[28px] overflow-hidden"
+          className="relative w-[min(100cqw,100cqh)] border-5 border-white bg-white rounded-[28px] overflow-hidden tile"
           style={{ aspectRatio: `${canvasWidth} / ${canvasHeight}` }}
         >
           <Canvas
@@ -155,18 +167,7 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
         </div>
       </div>
 
-      {/* All you paint with, together. */}
-      <div className="flex shrink-0 gap-3.5 portrait:flex-col landscape:h-full landscape:min-h-0">
-        <BrushSettings
-          size={brushSize}
-          onSizeChange={handleSizeChange}
-          isEraser={isEraser}
-          onEraser={() => setIsEraser(true)}
-          stayWithinLines={stayWithinLines}
-          onStayWithinLinesChange={setStayWithinLines}
-        />
-        <ColorPicker selectedColor={fillColor} onColorChange={handleColorChange} />
-      </div>
+      <ColorPicker selectedColor={fillColor} onColorChange={handleColorChange} />
     </div>
   )
 }

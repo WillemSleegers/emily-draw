@@ -66,17 +66,12 @@ const DRAWN = {
   ),
   inside: (
     <>
-      <circle cx={24} cy={24} r={19} stroke={white} strokeWidth={5} />
-      <path d="M14 25L25 15L19 29L32 20L25 34L33 29" stroke={white} strokeWidth={4.5} />
+      <path d="M24 5L35 22H13Z" {...flat(white)} />
+      <path d="M6 30H20V44H6Z" {...flat(white)} />
+      <circle cx={36} cy={37} r={9} fill={white} />
     </>
   ),
-  outside: (
-    <>
-      <circle cx={21} cy={24} r={17} stroke={white} strokeWidth={5} />
-      <path d="M12 25L23 15L17 29L38 14L25 35L49 25" stroke={HOLE} strokeWidth={10.5} />
-      <path d="M12 25L23 15L17 29L38 14L25 35L49 25" stroke={white} strokeWidth={4.5} />
-    </>
-  ),
+  outside: <path d="M5 31C7 9 21 8 21 24S32 41 34 25S42 10 44 24" stroke={white} strokeWidth={6.5} />,
   hint: (
     <>
       <path d="M20 42H28" stroke={white} strokeWidth={6} />

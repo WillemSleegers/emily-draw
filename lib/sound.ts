@@ -22,6 +22,12 @@
 
 import { hexToHsl } from "@/lib/color"
 
+/**
+ * Off for now: there is no button for it any more. Turn it on here and every
+ * sound is back; while it is off, no audio is set up at all.
+ */
+const SOUND_ON: boolean = false
+
 // --- Tuning ------------------------------------------------------------------
 
 const MASTER_VOLUME = 0.5
@@ -147,6 +153,7 @@ function buildGraph(context: AudioContext) {
 }
 
 function ensureContext(): AudioContext | null {
+  if (!SOUND_ON) return null
   if (ctx) return ctx
   if (typeof window === "undefined") return null
   const Ctor =

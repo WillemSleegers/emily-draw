@@ -26,7 +26,7 @@ The style is now settled one part at a time for the three apps together; the lis
 `TODO.md` ("One style"). Done here, approved (Willem, 2026-12-30): the start
 screen, with squares of 220 px (HOME-1), in one grid without headings.
 
-Built on 2026-12-30, settled with Willem first (mock-ups on the real screens); to approve on the iPad.
+Built on 2026-12-30, settled with Willem first (mock-ups on the real screens); the drawing screen redone and approved on 2026-12-31.
 The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 
 - No dark lines in the interface: flat, rounded shapes in the shared colours (`look/colours.ts`). The
@@ -34,35 +34,51 @@ The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 - Buttons are solid circles with a white icon, 76 px, 16 px from the edges, as in the other two apps. All blue,
   but green saves. Grey settings were not childlike, and a colour per group made it a heap of coloured buttons
   (Willem, 2026-12-30).
-- Eight buttons instead of 14 (Willem, 2026-12-31): one choice, a small, medium or large brush or the eraser,
+- Eight things to tap instead of 14 (Willem, 2026-12-31): one choice, a thin, medium or thick crayon or the eraser,
   and one button for inside the lines or anywhere. Gone: redo, the bin (open the picture again to start over),
-  the sound button (the iPad's volume does that) and the soft brush. All colours stay; eleven without scrolling
-  was the other option.
-- The buttons are grouped by space alone (a cream box round everything to paint with was tried); the paint
-  colours have a cream tray of their own.
-- Chosen: a brush or the eraser is solid blue, the others cream; a paint colour has a blue ring. The eraser
-  has one size, that of the medium brush.
-- White page, cream boxes, blue buttons, as in the other two apps: the tray, the frame and the brushes that aren't
-  chosen are the light cream. Tried: the darker beige as a frame (didn't fit with the blue) and pale blue (the
-  other apps don't have it; Willem, 2026-12-31).
+  the sound button (and with it, for now, all sound: `SOUND_ON` in `lib/sound.ts`) and the soft brush. All colours
+  stay; eleven without scrolling was the other option.
+- The drawing screen redone (Willem, 2026-12-31): the colours on the right in one column, everything else on the
+  left in four groups. Upright the drawing is a quarter narrower than with the buttons above and below it; below
+  the drawing, or all colours at once, were the other options.
+- Crayons instead of brush buttons, in the paint colour; the chosen one sticks out further. Lighter paper and a
+  bright point: with bands they were too busy, in one colour too flat.
+- A cream page with the drawing and the colours as white tiles, as the start screen, and the tiles' solid edge
+  below everything, 8 px. Tried: a white page with cream or pale blue boxes, a darker beige border, cream circles
+  behind the brushes, and a darker edge in each thing's own colour (light crayons looked dirty).
+- Inside the lines or anywhere: three shapes or a squiggle, as the very first icon. Tried: hearts, a scribble in a
+  circle, a tiny coloured picture, and a circle in the paint colour (out of place).
 - The house is top left, apart from the rest, so it isn't tapped by accident (Willem).
 - Icons (`look/Icon.tsx`): Schooltje's set, `pencil` (loading) and `sad` from Puzzeltjes, and four new ones:
-  save (a picture with an arrow), eraser, inside and outside (a scribble that stays in a circle or runs
-  out of it; first hearts, Willem didn't like them). Lucide is gone, and
-  so are the shadcn/ui parts, which nothing used any more.
-- Nothing lies on the picture. Upright the brushes have their own row below it; they used to fall off
-  the screen.
-- The chooser is cream with white tiles, the drawing screen white. All text in Dutch, and the rounded system font.
+  save (a picture with an arrow), eraser (not used any more, now that it is drawn beside the crayons), inside and
+  outside. Lucide is gone, and so are the shadcn/ui parts, which nothing used any more.
+- Nothing lies on the picture.
+- All text in Dutch, and the rounded system font.
 
 Still to do:
 
-- [ ] Approve it on the iPad.
-- [ ] Write in LK-3 what chosen looks like here (part 3 in Schooltje's list).
 - [ ] The home-screen icon still has dark lines: redraw it together with those of Schooltje and Puzzeltjes.
 - [ ] Own simple shapes (`basic-shapes`): redraw them with a thick, rounded line. Check region
       detection afterwards.
 - [ ] Decide whether the paint colours stay as they are (more choice, stronger
       colours) or move towards the shared ones.
+
+### Start screen: group the drawings (later; Willem, 2026-12-31)
+
+53 drawings in one grid is a lot. Mocked up on the real screen, nothing chosen or built yet. No headings (HOME-1).
+
+- Ideas: A one page with space between the groups; B a shelf per group that swipes sideways; C five piles, tap
+  one to see its drawings, with the house to go back; D the groups as small tiles at the top. Claude's advice: C, else B.
+- Five groups, by what a child sees. Water and outside look alike; they could be one.
+  - Shapes (8): the seven basic shapes and Bulbasaur.
+  - Shops (15): Acorn Shop, Bakery Corner, Coffee Shop Corner, Cozy Seafood Corner, Cute Burger Corner, Cute Cafe
+    Corner, Cute Cupcake Corner, Cute Hat Making Corner, Cute Noodle Corner, Homemade Lemonade, Honey Harvest,
+    Pumpkin Soup Stall, Shell and Shine, Toy Shop Corner, Yarn Corner.
+  - Little houses (10): 80s Throwback, Bathroom Corner, Coffee Treehouse Corner, Cute Bear Reading, Living Room
+    Scene, Nutmeg's Autumn Hideaway, Pumpkin Tree House, Reading Nook, Spooky Corner, Study Break Sanctuary.
+  - Water (8): Apple Harvest, Canoe Days, Cozy Magical Night, Hook Line and Snuggle, Natural Spring, Row-mance on
+    the Pond, Tea Time Capybara Friends, Turtle Spa.
+  - Outside (12): all the others.
 
 ### Drawing correctness
 

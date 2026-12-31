@@ -20,3 +20,6 @@ export function hexToHsl(hex: string): { h: number; s: number; l: number } {
   if (h < 0) h += 360
   return { h, s, l }
 }
+
+/** So light that it would vanish: in the white tray, or as a crayon on the cream page (peach is 0.863). */
+export const isPale = (color: string) => hexToHsl(color).l >= 0.86

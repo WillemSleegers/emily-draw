@@ -18,7 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Color Picker**: Simple color selection interface with visual feedback
 - **Undo**: The last 30 strokes
 - **Save/Export**: Download completed artwork as PNG images
-- **Relaxing Sound**: Synthesised (Web Audio, no files) music-box notes while drawing, a soft whoosh for the eraser, and small phrases for buttons; no mute button: the iPad silent switch is respected
+- **Relaxing Sound** (off for now: `SOUND_ON` in `lib/sound.ts`): Synthesised (Web Audio, no files) music-box notes while drawing, a soft whoosh for the eraser, and small phrases for buttons; no mute button: the iPad silent switch is respected
 - **Automatic Drawing Continuation**: Seamlessly resume drawing when re-entering the canvas while holding down, maintaining the original region
 
 ### Technical Stack
@@ -70,7 +70,7 @@ pnpm lint
   - `imageLoader.ts` - Image loading and pixel extraction
   - `processImage.ts` - Image processing pipeline
   - `saveDrawing.ts` - Export the finished artwork (Web Share on iPad, download elsewhere)
-  - `sound.ts` - Synthesised drawing sounds, mute state, and audio unlock on first gesture
+  - `sound.ts` - Synthesised drawing sounds (off for now: `SOUND_ON`), and audio unlock on first gesture
   - `color.ts` - Hex to HSL conversion (picks each colour's note)
   - `constants.ts` - Application-wide constants (brush sizes, thresholds, etc.)
 - `/assets` - Static assets
@@ -104,22 +104,28 @@ the `schooltje` repo, `SPEC.md` (LK-3, LK-7, LK-8, HOME-1).
 2. **Visual-Only Interface**: Avoid text labels - use visual indicators only (icons, colors, shapes, sizes)
 3. **Simple Color Coding**: Use color to indicate state (blue is what is chosen)
 4. **Immediate Feedback**: Provide clear visual feedback on interaction (scale effects, color changes)
-5. **Round Buttons**: Solid circles with a white icon, as in Schooltje and Puzzeltjes
+5. **Round Buttons**: Solid circles with a white icon, as in Schooltje and Puzzeltjes; the crayons and the eraser are drawn as the things themselves
 6. **Minimal Cognitive Load**: Keep interfaces simple with only essential controls visible
 7. **Touch-Optimized**: Use `touch-none` on canvas areas to prevent scrolling/zooming during drawing
 8. **Separate Control Groups**: Use space to separate different control types
 
 ### Design Patterns
 
-- Buttons: a solid circle with a white icon - blue, but green for saving. Eight on the drawing screen, on
-  purpose: think twice before adding one
-- Buttons grouped by space, no box behind a group (only the paint colours have a tray, in cream): the house;
-  undo and save; the brushes and the eraser; inside the lines or anywhere
-- Brushes and eraser are one choice: the chosen one is solid blue, the others cream with a blue icon. Inside the
-  lines or anywhere is one button that changes with a tap
+- The drawing screen is as the start screen: a cream page, with the drawing and the tray with paint colours as
+  white tiles. Everything on it has the tiles' solid edge below, 8px (`.tile`, `.raised` and `.crayon` in
+  `app/globals.css`)
+- The paint colours are on the right, everything else on the left. A phone has no room for that: there the
+  crayons stand in the tray
+- Buttons: a solid circle with a white icon - blue, but green for saving. Eight things to tap on the drawing
+  screen besides the colours, on purpose: think twice before adding one
+- Grouped by space, no box behind a group: the house; the crayons and the eraser; inside the lines or anywhere;
+  undo and save
+- The crayons and the eraser are one choice: they stick out from the edge of the screen, the chosen one further.
+  The crayons have the paint colour; very light ones get a grey outline (`isPale` in `lib/color.ts`)
+- Inside the lines or anywhere is one button that changes with a tap: three shapes, or a squiggle
 - Chosen paint colour: a blue ring (the `chosen` class)
-- Tiles: white, `rounded-[36px]`, with a solid edge below and no soft shadow
-- Nothing lies on top of the picture; the button sizes are worked out in `.drawing` in `app/globals.css`
+- Tiles: white, with a solid edge below and no soft shadow
+- Nothing lies on top of the picture; the layout and the sizes are worked out in `.drawing` in `app/globals.css`
 
 ## Important Implementation Details
 
