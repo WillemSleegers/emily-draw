@@ -14,7 +14,7 @@ interface ImageGalleryProps {
 
 export default function ImageGallery({ images, onSelect }: ImageGalleryProps) {
   return (
-    <div className="h-full overflow-y-auto px-6 pt-[max(24px,env(safe-area-inset-top))] pb-10 bg-cream">
+    <div className="gallery h-full overflow-y-auto px-6 pt-[max(24px,env(safe-area-inset-top))] pb-10 bg-cream">
       <h1
         aria-label="Kleurtje"
         className="title text-center text-[clamp(36px,11.1vw,92px)] font-extrabold tracking-[2px] leading-[1.1]"

@@ -62,9 +62,23 @@
 .drawing {
   --option: 76px;
   --crayon: clamp(60px, 8.5dvh, 68px);
+  --top: 16px;
   display: flex;
   gap: 14px;
+  padding-top: var(--top);
 }
+
+/* In the home-screen app iPadOS blurs a band below the status bar: stay clear of it, as in
+   Schooltje (HS-1). */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .drawing {
+    --top: calc(env(safe-area-inset-top) + 40px);
+  }
+  .gallery {
+    padding-top: calc(env(safe-area-inset-top) + 40px);
+  }
+}
+
 .tools {
   display: flex;
   flex-direction: column;
@@ -196,8 +210,8 @@ button.crayon:active:not(:disabled) {
 }
 @media (max-width: 699px) and (orientation: landscape), (max-height: 599px) and (orientation: landscape) {
   .drawing {
-    --side: 100dvh;
-    grid-template: minmax(0, 1fr) / auto minmax(0, calc(100dvh - 32px)) auto auto;
+    --side: calc(100dvh + 16px - var(--top));
+    grid-template: minmax(0, 1fr) / auto minmax(0, calc(100dvh - 16px - var(--top))) auto auto;
     justify-content: center;
   }
   .actions {
