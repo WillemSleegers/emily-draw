@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <!-- A crayon, as on the drawing screen: lighter paper. In the style of the pictures (LK-7): flat and rounded, without lines, on cream with
-       the solid edge of the tiles below it. One set with the icons of Schooltje and Puzzeltjes.
+       the solid edge of the tiles below it. One set with the icons of Schooltje and Puzzeltje.
        apple-icon.png (180) and favicon.ico (16, 32, 48) are rendered from it with rsvg-convert. -->
   <defs>
     <path id="line" d="M112 398C96 446 158 450 192 422C224 396 250 414 244 434C242 458 290 450 318 426C342 406 372 412 392 432" fill="none" stroke-width="32"/>

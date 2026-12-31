@@ -20,7 +20,7 @@ chip.
 
 ## Open
 
-### One style with Schooltje and Puzzeltjes
+### One style with Schooltje and Puzzeltje
 
 The style is now settled one part at a time for the three apps together; the list is in the `schooltje` repo,
 `TODO.md` ("One style"). Done here, approved (Willem, 2026-12-30): the start
@@ -49,7 +49,7 @@ The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 - Inside the lines or anywhere: three shapes or a squiggle, as the very first icon. Tried: hearts, a scribble in a
   circle, a tiny coloured picture, and a circle in the paint colour (out of place).
 - The house is top left, apart from the rest, so it isn't tapped by accident (Willem).
-- Icons (`look/Icon.tsx`): Schooltje's set, `pencil` (loading) and `sad` from Puzzeltjes, and four new ones:
+- Icons (`look/Icon.tsx`): Schooltje's set, `pencil` (loading) and `sad` from Puzzeltje, and four new ones:
   save (a picture with an arrow), eraser (not used any more, now that it is drawn beside the crayons), inside and
   outside. Lucide is gone, and so are the shadcn/ui parts, which nothing used any more.
 - Nothing lies on the picture.
@@ -57,7 +57,7 @@ The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 
 Still to do:
 
-- [x] The home-screen icon: flat, on cream, as those of Schooltje and Puzzeltjes (Willem, 2026-12-31).
+- [x] The home-screen icon: flat, on cream, as those of Schooltje and Puzzeltje (Willem, 2026-12-31).
 - [ ] Own simple shapes (`basic-shapes`): redraw them with a thick, rounded line. Check region
       detection afterwards.
 - [ ] Decide whether the paint colours stay as they are (more choice, stronger

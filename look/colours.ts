@@ -1,5 +1,5 @@
 /*
- * LK-3: the colours of Schooltje, Kleurtje and Puzzeltjes. The same file is in all three apps:
+ * LK-3: the colours of Schooltje, Kleurtje and Puzzeltje. The same file is in all three apps:
  * change it here in Schooltje and copy it. The stylesheet names the same ones (`:root` or
  * `@theme`; in Schooltje checked by colours.test.ts).
  */

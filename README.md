@@ -143,7 +143,7 @@ components/
   ├── ErrorScreen.tsx        # Wordless failure state
   └── ErrorBoundary.tsx      # Catches render errors, shows ErrorScreen
 
-look/                        # Shared with Schooltje and Puzzeltjes
+look/                        # Shared with Schooltje and Puzzeltje
   ├── colours.ts             # The colours
   └── Icon.tsx               # The icons
 

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { COLOURS } from './colours'
 
 /*
- * LK-8: one set of icons for Schooltje, Kleurtje and Puzzeltjes, in the
+ * LK-8: one set of icons for Schooltje, Kleurtje and Puzzeltje, in the
  * pictures' style (LK-7). A button is a solid circle in one of BUTTONS'
  * colours with a white icon on it. The same file is in all three apps: change it
  * here in Schooltje and copy it.

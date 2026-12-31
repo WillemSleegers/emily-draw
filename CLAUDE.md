@@ -42,7 +42,7 @@ pnpm lint
 - **React**: v19.2, with the React Compiler enabled (`reactCompiler: true`) - prefer it over manual `useMemo`/`useCallback`
 - **TypeScript**: Strict mode enabled (target: ES2017)
 - **Styling**: Tailwind CSS v4 with PostCSS
-- **Look**: shared with Schooltje and Puzzeltjes - colours in `look/colours.ts`, icons in `look/Icon.tsx`
+- **Look**: shared with Schooltje and Puzzeltje - colours in `look/colours.ts`, icons in `look/Icon.tsx`
 
 ### Project Structure
 
@@ -59,7 +59,7 @@ pnpm lint
   - `BrushSettings.tsx` - Brush size and type controls (child-friendly buttons)
   - `LoadingScreen.tsx` / `ErrorScreen.tsx` - Wordless loading and failure states
   - `ErrorBoundary.tsx` - Catches render errors and shows `ErrorScreen`
-- `/look` - The style shared with Schooltje and Puzzeltjes
+- `/look` - The style shared with Schooltje and Puzzeltje
   - `colours.ts` - Every colour (paint colours are in `ColorPicker.tsx`)
   - `Icon.tsx` - The icon set
   - Both are copies: change them in Schooltje (`src/look`), then copy them to the other two apps
@@ -86,7 +86,7 @@ The project uses `@/*` alias pointing to the root directory:
 
 ## Styling Approach
 
-Tailwind CSS v4. The three apps Schooltje, Kleurtje and Puzzeltjes share one style; the rules are in
+Tailwind CSS v4. The three apps Schooltje, Kleurtje and Puzzeltje share one style; the rules are in
 the `schooltje` repo, `SPEC.md` (LK-3, LK-7, LK-8, HOME-1).
 
 - **Colours**: `look/colours.ts`, and the same ones as theme variables in `app/globals.css`. No other
@@ -104,7 +104,7 @@ the `schooltje` repo, `SPEC.md` (LK-3, LK-7, LK-8, HOME-1).
 2. **Visual-Only Interface**: Avoid text labels - use visual indicators only (icons, colors, shapes, sizes)
 3. **Simple Color Coding**: Use color to indicate state (blue is what is chosen)
 4. **Immediate Feedback**: Provide clear visual feedback on interaction (scale effects, color changes)
-5. **Round Buttons**: Solid circles with a white icon, as in Schooltje and Puzzeltjes; the crayons and the eraser are drawn as the things themselves
+5. **Round Buttons**: Solid circles with a white icon, as in Schooltje and Puzzeltje; the crayons and the eraser are drawn as the things themselves
 6. **Minimal Cognitive Load**: Keep interfaces simple with only essential controls visible
 7. **Touch-Optimized**: Use `touch-none` on canvas areas to prevent scrolling/zooming during drawing
 8. **Separate Control Groups**: Use space to separate different control types

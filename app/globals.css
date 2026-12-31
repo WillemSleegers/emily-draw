@@ -243,7 +243,7 @@ button.crayon:active:not(:disabled) {
   }
 }
 
-/* The title's letters, as in Schooltje and Puzzeltjes. */
+/* The title's letters, as in Schooltje and Puzzeltje. */
 .title span {
   display: inline-block;
   text-shadow: 0 5px 0 rgb(0 0 0 / 0.12);
