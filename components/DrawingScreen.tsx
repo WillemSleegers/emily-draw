@@ -1,24 +1,15 @@
 "use client"
 
-import { useState, useMemo, useRef, useSyncExternalStore } from "react"
+import { useState, useMemo, useRef } from "react"
 import Canvas, { type CanvasRef } from "@/components/Canvas"
 import OutlineOverlay from "@/components/OutlineOverlay"
 import ColorPicker from "@/components/ColorPicker"
-import BrushSettings, {
-  type BrushType,
-  type BrushSize,
-  getBrushSizePixels,
-} from "@/components/BrushSettings"
+import BrushSettings, { type BrushSize } from "@/components/BrushSettings"
+import { BRUSH_SIZES, ERASER_SIZE } from "@/lib/constants"
 import { ProcessedImageData } from "@/lib/processImage"
 import { generateLayers, createLayerLookupTable } from "@/lib/layerGeneration"
 import { saveDrawing } from "@/lib/saveDrawing"
-import {
-  isMuted,
-  setMuted,
-  subscribeMuted,
-  playColorNote,
-  playUiSound,
-} from "@/lib/sound"
+import { playColorNote, playUiSound } from "@/lib/sound"
 import { Icon, type IconName } from "@/look/Icon"
 
 interface DrawingScreenProps {
@@ -36,21 +27,19 @@ function ToolButton({
   label,
   onClick,
   disabled,
-  className = "",
 }: {
   icon: IconName
   color: string
   label: string
   onClick: () => void
   disabled?: boolean
-  className?: string
 }) {
   return (
     <button
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`grid place-items-center shrink-0 size-(--tool) rounded-full bg-current ${color} ${className}`}
+      className={`grid place-items-center shrink-0 size-19 rounded-full bg-current ${color}`}
     >
       <Icon name={icon} className="w-[62%]" />
     </button>
@@ -60,7 +49,6 @@ function ToolButton({
 export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
   const [fillColor, setFillColor] = useState("#FF0000")
   const [brushSize, setBrushSize] = useState<BrushSize>("medium")
-  const [brushType, setBrushType] = useState<BrushType>("solid")
   const [isEraser, setIsEraser] = useState(false)
   const [stayWithinLines, setStayWithinLines] = useState(true)
   const { regionMap, outlineImage } = data
@@ -80,14 +68,11 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
     [layers, canvasWidth, canvasHeight]
   )
 
-  // Ref to access Canvas undo/redo methods
+  // Ref to access Canvas undo and save
   const canvasRef = useRef<CanvasRef>(null)
 
-  // Track undo/redo availability in state to trigger re-renders
+  // Track undo availability in state to trigger re-renders
   const [canUndo, setCanUndo] = useState(false)
-  const [canRedo, setCanRedo] = useState(false)
-
-  const muted = useSyncExternalStore(subscribeMuted, isMuted, () => false)
 
   const handleSave = () => {
     const canvas = canvasRef.current?.saveToCanvas(outlineImage || undefined)
@@ -96,104 +81,58 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
     void saveDrawing(canvas)
   }
 
-  // Choosing a colour or a brush type only makes sense for painting, so it
-  // also puts the eraser down - a child who left the eraser on and taps a
-  // colour expects to colour, not to keep rubbing out. Brush size is left
-  // alone: the eraser uses it too.
+  // Choosing a colour or a brush also puts the eraser down - a child who left
+  // the eraser on and taps a colour expects to colour, not to keep rubbing out.
   const handleColorChange = (color: string) => {
     setFillColor(color)
     setIsEraser(false)
     playColorNote(color)
   }
 
-  const handleBrushTypeChange = (type: BrushType) => {
-    setBrushType(type)
+  const handleSizeChange = (size: BrushSize) => {
+    setBrushSize(size)
     setIsEraser(false)
   }
 
-  const toggleMuted = () => {
-    setMuted(!muted)
-    if (muted) playUiSound("unmute") // just switched on: confirm it audibly
-  }
-
-  // Callback from Canvas when drawing state changes
   const handleHistoryChange = () => {
     setCanUndo(canvasRef.current?.canUndo() ?? false)
-    setCanRedo(canvasRef.current?.canRedo() ?? false)
   }
 
   return (
-    <div className="drawing flex portrait:flex-col landscape:justify-center gap-3.5 h-full w-full p-3.5 bg-white touch-none">
-      {/* The house stands apart from the rest, so it isn't tapped by accident:
-          it drops the drawing. */}
-      <div className="flex shrink-0 gap-3.5 landscape:flex-col">
+    <div className="drawing flex portrait:flex-col landscape:justify-center portrait:justify-between gap-3.5 h-full w-full p-4 bg-white touch-none">
+      {/* The house stands apart, so it isn't tapped by accident: it drops the drawing. */}
+      <div className="flex shrink-0 justify-between landscape:flex-col">
         <ToolButton
           icon="house"
           color="text-deep-blue"
           label="Terug naar de platen"
           onClick={onBack}
-          className="portrait:mr-auto landscape:mb-auto"
         />
-        <ToolButton
-          icon="undo"
-          color="text-deep-pink"
-          label="Ongedaan maken"
-          onClick={() => {
-            canvasRef.current?.undo()
-            playUiSound("undo")
-          }}
-          disabled={!canUndo}
-        />
-        <ToolButton
-          icon="redo"
-          color="text-deep-pink"
-          label="Opnieuw doen"
-          onClick={() => {
-            canvasRef.current?.redo()
-            playUiSound("redo")
-          }}
-          disabled={!canRedo}
-        />
-        <ToolButton
-          icon="bin"
-          color="text-red"
-          label="Alles wissen"
-          onClick={() => {
-            canvasRef.current?.clear()
-            setIsEraser(false) // nothing left to erase
-            playUiSound("clear")
-          }}
-        />
-        <ToolButton
-          icon="save"
-          color="text-deep-green"
-          label="Tekening bewaren"
-          onClick={handleSave}
-        />
-        <ToolButton
-          icon={muted ? "sound-off" : "sound"}
-          color="text-setting"
-          label={muted ? "Geluid aan" : "Geluid uit"}
-          onClick={toggleMuted}
-        />
+        <div className="flex gap-3.5 landscape:flex-col">
+          <ToolButton
+            icon="undo"
+            color="text-deep-blue"
+            label="Ongedaan maken"
+            onClick={() => {
+              canvasRef.current?.undo()
+              playUiSound("undo")
+            }}
+            disabled={!canUndo}
+          />
+          <ToolButton
+            icon="save"
+            color="text-deep-green"
+            label="Tekening bewaren"
+            onClick={handleSave}
+          />
+        </div>
       </div>
-
-      <BrushSettings
-        size={brushSize}
-        onSizeChange={setBrushSize}
-        brushType={brushType}
-        onBrushTypeChange={handleBrushTypeChange}
-        isEraser={isEraser}
-        onEraserChange={setIsEraser}
-        stayWithinLines={stayWithinLines}
-        onStayWithinLinesChange={setStayWithinLines}
-      />
 
       {/* The picture: as large as fits in what the buttons leave free. Nothing
           may lie on top of it. */}
-      <div className="@container-size grid place-items-center shrink aspect-square portrait:order-2 portrait:w-full portrait:min-h-0 landscape:h-full landscape:min-w-0">
+      <div className="@container-size grid place-items-center shrink aspect-square portrait:w-full portrait:min-h-0 landscape:h-full landscape:min-w-0">
         <div
-          className="relative w-[min(100cqw,100cqh)] border-5 border-edge rounded-[28px] overflow-hidden"
+          className="relative w-[min(100cqw,100cqh)] border-5 border-cream rounded-[28px] overflow-hidden"
           style={{ aspectRatio: `${canvasWidth} / ${canvasHeight}` }}
         >
           <Canvas
@@ -201,8 +140,7 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
             layers={layers}
             lookupTable={lookupTable}
             fillColor={fillColor}
-            brushSize={getBrushSizePixels(brushSize)}
-            brushType={brushType}
+            brushSize={isEraser ? ERASER_SIZE : BRUSH_SIZES[brushSize]}
             isEraser={isEraser}
             stayWithinLines={stayWithinLines}
             onHistoryChange={handleHistoryChange}
@@ -217,7 +155,18 @@ export default function DrawingScreen({ data, onBack }: DrawingScreenProps) {
         </div>
       </div>
 
-      <ColorPicker selectedColor={fillColor} onColorChange={handleColorChange} />
+      {/* All you paint with, together. */}
+      <div className="flex shrink-0 gap-3.5 portrait:flex-col landscape:h-full landscape:min-h-0">
+        <BrushSettings
+          size={brushSize}
+          onSizeChange={handleSizeChange}
+          isEraser={isEraser}
+          onEraser={() => setIsEraser(true)}
+          stayWithinLines={stayWithinLines}
+          onStayWithinLinesChange={setStayWithinLines}
+        />
+        <ColorPicker selectedColor={fillColor} onColorChange={handleColorChange} />
+      </div>
     </div>
   )
 }

@@ -10,9 +10,6 @@
   --color-red: #ff5a5f;
   --color-deep-blue: #099aec;
   --color-deep-green: #0aaa50;
-  --color-deep-pink: #e866a4;
-  /* Buttons that set something (the brushes, sound): neutral. */
-  --color-setting: #8d93a1;
 
   --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
 }
@@ -44,18 +41,24 @@
   }
 }
 
-/* The chosen colour or brush: a blue ring, clear of the button itself. */
+/* The chosen paint colour: a blue ring, clear of the button itself. */
 .chosen {
   outline: 6px solid var(--color-deep-blue);
   outline-offset: 3px;
 }
 
-/* The round buttons, as large as fits: 6 tools and 8 options side by side (or
-   below each other), with their gaps, and at least 28px between the groups. */
+/* A brush that isn't chosen: cream, with its icon in blue. */
+.idle svg [fill="#ffffff"] {
+  fill: var(--color-deep-blue);
+  stroke: var(--color-deep-blue);
+}
+
+/* The brushes, the eraser and inside the lines: 76px, as the other buttons and as in Schooltje
+   and Puzzeltjes (LK-8), or as large as fits 5 side by side (or below each other), with
+   their gaps, and at least 28px before the last. */
 .drawing {
   --side: 100vw;
-  --tool: min(80px, (var(--side) - 98px) / 6);
-  --option: min(72px, (var(--side) - 172px) / 8);
+  --option: min(76px, (var(--side) - 102px) / 5);
 }
 @media (orientation: landscape) {
   .drawing {

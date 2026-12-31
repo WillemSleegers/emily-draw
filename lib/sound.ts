@@ -1,8 +1,7 @@
 /**
  * Relaxing, synthesised sound for drawing - Web Audio only, no audio files.
  *
- * - Solid brush: music-box plucks on a slow, steady beat while the brush moves.
- * - Soft brush: a warm pad that swells while drawing and glides between notes.
+ * - Brush: music-box plucks on a slow, steady beat while the brush moves.
  * - Eraser: a soft, low "whoosh" of brown noise that follows the movement.
  *
  * Every note comes from one pentatonic scale, so any sequence a child scribbles
@@ -26,7 +25,6 @@ import { hexToHsl } from "@/lib/color"
 // --- Tuning ------------------------------------------------------------------
 
 const MASTER_VOLUME = 0.5
-const MUTED_STORAGE_KEY = "emily-draw:muted"
 
 /** Semitone offsets of the major pentatonic scale (C D E G A). */
 const PENTATONIC = [0, 2, 4, 7, 9]
@@ -99,45 +97,6 @@ function nextMelodyNote(current: number, target: number, repeats: number): numbe
   return candidates[randomInt(0, candidates.length - 1)]
 }
 
-// --- Mute state (persisted, observable from React) ---------------------------
-
-let muted: boolean | null = null
-const muteListeners = new Set<() => void>()
-
-export function isMuted(): boolean {
-  if (muted === null) {
-    try {
-      muted = window.localStorage.getItem(MUTED_STORAGE_KEY) === "1"
-    } catch {
-      muted = false // private mode / blocked storage: just start with sound on
-    }
-  }
-  return muted
-}
-
-function persistMuted(value: boolean) {
-  try {
-    window.localStorage.setItem(MUTED_STORAGE_KEY, value ? "1" : "0")
-  } catch {
-    // Not persisting is fine; the toggle still works for this session.
-  }
-}
-
-export function setMuted(value: boolean) {
-  muted = value
-  persistMuted(value)
-  if (value) endStrokeSound()
-  if (ctx && master) {
-    master.gain.setTargetAtTime(value ? 0 : MASTER_VOLUME, ctx.currentTime, 0.02)
-  }
-  muteListeners.forEach((listener) => listener())
-}
-
-export function subscribeMuted(listener: () => void): () => void {
-  muteListeners.add(listener)
-  return () => muteListeners.delete(listener)
-}
-
 // --- Audio graph -------------------------------------------------------------
 
 let ctx: AudioContext | null = null
@@ -155,7 +114,7 @@ const ringing: Voice[] = []
 
 function buildGraph(context: AudioContext) {
   master = context.createGain()
-  master.gain.value = isMuted() ? 0 : MASTER_VOLUME
+  master.gain.value = MASTER_VOLUME
 
   // Gentle limiter so many overlapping notes never clip.
   const limiter = context.createDynamicsCompressor()
@@ -232,7 +191,6 @@ export function installAudioUnlock(): () => void {
  * so queued notes would all fire at once when it resumes.
  */
 function playableContext(): AudioContext | null {
-  if (isMuted()) return null
   const context = ensureContext()
   if (!context || !bus) return null
   if (context.state !== "running") {
@@ -293,55 +251,6 @@ function silenceOldestPluck(context: AudioContext) {
   const t = context.currentTime
   voice.release.gain.setTargetAtTime(0, t, 0.02)
   voice.oscillators.forEach((osc) => osc.stop(t + 0.25))
-}
-
-interface Pad {
-  oscillators: OscillatorNode[]
-  gain: GainNode
-}
-
-/** A warm, slightly detuned drone an octave below the note. */
-function startPad(context: AudioContext, frequency: number): Pad | null {
-  if (!bus) return null
-  const t = context.currentTime
-  const tone = context.createBiquadFilter()
-  tone.type = "lowpass"
-  tone.frequency.value = 900
-  const gain = context.createGain()
-  gain.gain.setValueAtTime(0, t)
-  gain.gain.setTargetAtTime(0.16, t, 0.25)
-  tone.connect(gain).connect(bus)
-
-  const oscillators = [
-    { type: "triangle", ratio: 0.5, detune: -7 },
-    { type: "triangle", ratio: 0.5, detune: 7 },
-    { type: "sine", ratio: 1, detune: 0 },
-  ].map(({ type, ratio, detune }) => {
-    const osc = context.createOscillator()
-    osc.type = type as OscillatorType
-    osc.frequency.value = frequency * ratio
-    osc.detune.value = detune
-    osc.connect(tone)
-    osc.start(t)
-    return osc
-  })
-  return { oscillators, gain }
-}
-
-function glidePad(context: AudioContext, pad: Pad, frequency: number) {
-  const t = context.currentTime
-  pad.oscillators.forEach((osc, i) => {
-    osc.frequency.setTargetAtTime(frequency * (i < 2 ? 0.5 : 1), t, 0.25)
-  })
-}
-
-function stopPad(context: AudioContext, pad: Pad) {
-  const t = context.currentTime
-  // No cancel and no read of `gain.value` (WebKit reports the static value,
-  // not the automated one): a later target event just continues the curve.
-  pad.gain.gain.setTargetAtTime(0, t, 0.3)
-  pad.oscillators.forEach((osc) => osc.stop(t + 2))
-  pad.oscillators[0].onended = () => pad.gain.disconnect()
 }
 
 interface Swish {
@@ -419,12 +328,12 @@ function stopSwish(context: AudioContext, swish: Swish) {
 
 // --- Strokes -----------------------------------------------------------------
 
-export type StrokeSoundKind = "pluck" | "pad" | "swish"
+export type StrokeSoundKind = "pluck" | "swish"
 
 interface StrokeState {
   kind: StrokeSoundKind
   home: number
-  /** The last note played (or glided to). */
+  /** The last note played. */
   note: number
   travelSinceNote: number
   lastNoteAt: number
@@ -433,7 +342,6 @@ interface StrokeState {
   /** Notes played in the current phrase, and how long this phrase will be. */
   phraseNotes: number
   phraseLength: number
-  pad: Pad | null
   swish: Swish | null
 }
 
@@ -456,7 +364,6 @@ export function startStrokeSound(kind: StrokeSoundKind, color: string, height: n
     repeats: 0,
     phraseNotes: 1,
     phraseLength: randomInt(PHRASE_LENGTH_MIN, PHRASE_LENGTH_MAX),
-    pad: kind === "pad" ? startPad(context, noteFrequency(note)) : null,
     swish: kind === "swish" ? startSwish(context) : null,
   }
   if (kind === "pluck") pluck(context, noteFrequency(note))
@@ -470,9 +377,6 @@ export function moveStrokeSound(height: number, distance: number) {
 
   if (stroke.swish) {
     keepSwishing(ctx, stroke.swish)
-  } else if (stroke.pad) {
-    stroke.note = target
-    glidePad(ctx, stroke.pad, noteFrequency(target))
   } else {
     pluckOnBeat(ctx, stroke, target, distance)
   }
@@ -517,7 +421,6 @@ function advancePhrase(state: StrokeState): number {
 /** Idempotent: safe to call when no stroke sound is playing. */
 export function endStrokeSound() {
   if (!stroke || !ctx) return
-  if (stroke.pad) stopPad(ctx, stroke.pad)
   if (stroke.swish) stopSwish(ctx, stroke.swish)
   stroke = null
 }
@@ -529,15 +432,12 @@ export function playColorNote(color: string) {
   if (context) pluck(context, noteFrequency(colorHomeNote(color)))
 }
 
-export type UiSound = "undo" | "redo" | "clear" | "save" | "unmute"
+export type UiSound = "undo" | "save"
 
 /** Short phrases of scale indices (10 = C5), played as quick arpeggios. */
 const UI_PHRASES: Record<UiSound, { notes: number[]; gap: number }> = {
   undo: { notes: [12, 10], gap: 0.13 }, // E5 -> C5, stepping back
-  redo: { notes: [10, 12], gap: 0.13 }, // C5 -> E5, stepping forward
-  clear: { notes: [13, 12, 10, 8], gap: 0.12 }, // a falling sweep
   save: { notes: [10, 12, 13, 15], gap: 0.15 }, // a rising "ta-da"
-  unmute: { notes: [8, 10], gap: 0.14 },
 }
 
 export function playUiSound(name: UiSound) {

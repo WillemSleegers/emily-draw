@@ -11,15 +11,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Region-Locked Drawing**: Intelligent stay-within-the-lines functionality that automatically detects bounded regions in outline images and prevents coloring outside them
 - **Apple Pencil Optimized**: Touch event fallback system ensures reliable drawing with Apple Pencil on iPad, even during quick taps and short strokes
 - **Touch-Optimized**: Designed primarily for iPad/touchscreen use with large, easy-to-tap controls and proper touch-action handling
-- **Child-Friendly UI**: Large round buttons with visual-only indicators (no text labels) for brush size and type selection
+- **Child-Friendly UI**: Large round buttons with visual-only indicators (no text labels) for brush size selection
 - **Brush Controls**:
   - Three brush sizes (small, medium, large)
-  - Two brush types (solid, soft with blur effect)
   - Eraser tool for corrections
 - **Color Picker**: Simple color selection interface with visual feedback
-- **Undo/Redo**: Full drawing history with undo and redo buttons
+- **Undo**: The last 30 strokes
 - **Save/Export**: Download completed artwork as PNG images
-- **Relaxing Sound**: Synthesised (Web Audio, no files) music-box notes while drawing, a pad for the soft brush, a soft whoosh for the eraser, and small phrases for buttons; mute toggle persisted in `localStorage`; the iPad silent switch is respected
+- **Relaxing Sound**: Synthesised (Web Audio, no files) music-box notes while drawing, a soft whoosh for the eraser, and small phrases for buttons; no mute button: the iPad silent switch is respected
 - **Automatic Drawing Continuation**: Seamlessly resume drawing when re-entering the canvas while holding down, maintaining the original region
 
 ### Technical Stack
@@ -63,6 +62,7 @@ pnpm lint
 - `/look` - The style shared with Schooltje and Puzzeltjes
   - `colours.ts` - Every colour (paint colours are in `ColorPicker.tsx`)
   - `Icon.tsx` - The icon set
+  - Both are copies: change them in Schooltje (`src/look`), then copy them to the other two apps
 - `/lib` - Core utilities and algorithms
   - `layerGeneration.ts` - Generate drawable layers from regions with native clipping
   - `regionDetection.ts` - Region detection using a flat-typed-array flood fill
@@ -100,9 +100,9 @@ the `schooltje` repo, `SPEC.md` (LK-3, LK-7, LK-8, HOME-1).
 
 ### Core Principles
 
-1. **Large Touch Targets**: All interactive elements should be large enough for small fingers to tap accurately (80px for tools, 72px for settings, smaller only where the screen is)
+1. **Large Touch Targets**: All interactive elements should be large enough for small fingers to tap accurately (76px, smaller only where the screen is)
 2. **Visual-Only Interface**: Avoid text labels - use visual indicators only (icons, colors, shapes, sizes)
-3. **Simple Color Coding**: Use color to indicate state (a blue ring is what is chosen)
+3. **Simple Color Coding**: Use color to indicate state (blue is what is chosen)
 4. **Immediate Feedback**: Provide clear visual feedback on interaction (scale effects, color changes)
 5. **Round Buttons**: Solid circles with a white icon, as in Schooltje and Puzzeltjes
 6. **Minimal Cognitive Load**: Keep interfaces simple with only essential controls visible
@@ -111,10 +111,13 @@ the `schooltje` repo, `SPEC.md` (LK-3, LK-7, LK-8, HOME-1).
 
 ### Design Patterns
 
-- Tools: a solid circle with a white icon - blue for home, red for clearing, green for saving, pink for
-  undo and redo
-- Settings (brushes, sound): the same, in neutral grey (`text-setting`)
-- Chosen colour or setting: a blue ring (the `chosen` class)
+- Buttons: a solid circle with a white icon - blue, but green for saving. Eight on the drawing screen, on
+  purpose: think twice before adding one
+- Buttons grouped by space, no box behind a group (only the paint colours have a tray, in cream): the house;
+  undo and save; the brushes and the eraser; inside the lines or anywhere
+- Brushes and eraser are one choice: the chosen one is solid blue, the others cream with a blue icon. Inside the
+  lines or anywhere is one button that changes with a tap
+- Chosen paint colour: a blue ring (the `chosen` class)
 - Tiles: white, `rounded-[36px]`, with a solid edge below and no soft shadow
 - Nothing lies on top of the picture; the button sizes are worked out in `.drawing` in `app/globals.css`
 

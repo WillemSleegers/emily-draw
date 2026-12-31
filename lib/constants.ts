@@ -12,7 +12,7 @@ export const REGION_DILATION_RADIUS = 2
 // Layer lookup table sentinel value
 export const NO_LAYER_SENTINEL = 65535
 
-// Maximum number of undo/redo snapshots retained (caps history memory)
+// Maximum number of undo snapshots retained (caps history memory)
 export const MAX_HISTORY = 30
 
 // Alpha channel values
@@ -27,3 +27,6 @@ export const BRUSH_SIZES = {
   medium: 50,
   large: 100,
 } as const
+
+// The eraser has one size, whatever the brush was.
+export const ERASER_SIZE = BRUSH_SIZES.medium

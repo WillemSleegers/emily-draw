@@ -10,9 +10,9 @@ A digital coloring book application designed for young children (around 3 years 
 - **Apple Pencil optimized**: Touch event fallback ensures reliable quick taps and strokes on iPad
 - **Child-friendly UI**: Large round buttons with visual-only indicators (no text labels)
 - **Touch-optimized**: Designed for iPad and touchscreen devices with proper touch-action handling
-- **Multiple brush controls**: Three sizes (small, medium, large) and two types (solid, soft blur effect)
+- **Multiple brush controls**: Three sizes (small, medium, large)
 - **Simple color picker**: Easy color selection interface with visual feedback
-- **Undo/Redo**: Full drawing history with undo and redo support
+- **Undo**: The last 30 strokes
 - **Save/Export**: Download completed artwork as PNG images
 - **Eraser tool**: White eraser for corrections
 
@@ -33,7 +33,7 @@ Instead of checking region boundaries on every pointer move, we pre-generate sep
 - ✅ Eliminated ~100 lines of complex path interpolation code
 - ✅ No region checking during drawing (performance win)
 - ✅ Pixel-perfect boundaries via native canvas clipping
-- ✅ Easy to add per-region features (undo, clear, opacity)
+- ✅ Easy to add per-region features (undo, opacity)
 
 #### 2. **Edge Gap Elimination** (`components/Canvas.tsx`)
 
@@ -110,7 +110,7 @@ single lookup rather than a walk over N stacked elements.
 - No region lock; each segment paints onto every layer whose bounding box it
   crosses, after a cheap bounding-box reject
 
-### Undo/Redo
+### Undo
 
 Snapshots are per layer and taken lazily: the first time a stroke paints into a
 layer, that layer's previous pixels are recorded. The whole stroke commits as
@@ -188,11 +188,11 @@ This app is optimized for:
 - ✅ ~~Color picker UI~~ (Completed)
 - ✅ ~~Multiple brush sizes~~ (Completed)
 - ✅ ~~Stay-within-lines toggle~~ (Completed)
-- ✅ ~~Undo/Redo functionality~~ (Completed)
+- ✅ ~~Undo functionality~~ (Completed)
 - ✅ ~~Save/export artwork~~ (Completed)
 - ✅ ~~Eraser tool~~ (Completed)
 - ✅ ~~Apple Pencil optimization~~ (Completed)
-- Per-region undo/redo functionality
+- Per-region undo functionality
 - Clear individual regions
 - Region opacity controls
 - More coloring book images

@@ -55,7 +55,7 @@ export function generateLayers(regionMap: RegionMap): DrawingLayer[] {
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
-    // willReadFrequently: undo/redo reads this canvas back via getImageData.
+    // willReadFrequently: undo reads this canvas back via getImageData.
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
     if (!ctx) throw new Error(`Failed to get 2D context for layer ${regionId}`);

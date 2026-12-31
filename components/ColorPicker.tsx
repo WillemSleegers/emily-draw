@@ -77,7 +77,9 @@ export default function ColorPicker({
   onColorChange,
 }: ColorPickerProps) {
   return (
-    <div className="flex gap-4 shrink-0 portrait:order-4 portrait:px-1 portrait:py-3 portrait:overflow-x-auto landscape:flex-col landscape:px-3 landscape:py-1 landscape:overflow-y-auto">
+    // A cream tray, as the target's box in Schooltje and the board in Puzzeltjes, with the
+    // drawing's corners. With this gap a colour is cut off at the end: there are more.
+    <div className="flex gap-3 shrink-0 p-4 rounded-[28px] bg-cream portrait:overflow-x-auto landscape:flex-col landscape:overflow-y-auto">
       {COLORS.map((color) => {
         const isSelected = selectedColor === color.value
         return (

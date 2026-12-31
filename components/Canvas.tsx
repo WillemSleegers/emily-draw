@@ -8,13 +8,11 @@ import {
   type DrawingLayer,
   type LayerLookupTable,
 } from "@/lib/layerGeneration"
-import type { BrushType } from "./BrushSettings"
 import { ERASER_COLOR, MAX_HISTORY } from "@/lib/constants"
 import {
   startStrokeSound,
   moveStrokeSound,
   endStrokeSound,
-  type StrokeSoundKind,
 } from "@/lib/sound"
 
 interface CanvasProps {
@@ -22,7 +20,6 @@ interface CanvasProps {
   lookupTable: LayerLookupTable
   fillColor: string
   brushSize: number
-  brushType: BrushType
   isEraser: boolean
   stayWithinLines: boolean
   onHistoryChange?: () => void
@@ -31,10 +28,7 @@ interface CanvasProps {
 
 export interface CanvasRef {
   undo: () => void
-  redo: () => void
   canUndo: () => boolean
-  canRedo: () => boolean
-  clear: () => void
   /** Composite every layer (and optionally the outline) onto a fresh canvas. */
   saveToCanvas: (outlineImage?: HTMLImageElement) => HTMLCanvasElement | null
 }
@@ -86,7 +80,6 @@ export default function Canvas({
   lookupTable,
   fillColor,
   brushSize,
-  brushType,
   isEraser,
   stayWithinLines,
   onHistoryChange,
@@ -112,9 +105,8 @@ export default function Canvas({
   // source are ignored until it ends, so a stroke is never drawn twice.
   const activeInputSourceRef = useRef<"pointer" | "touch" | null>(null)
 
-  // Undo/redo history - capped stacks of per-layer ImageData snapshots
+  // Undo history - a capped stack of per-layer ImageData snapshots
   const undoStackRef = useRef<HistoryEntry[]>([])
-  const redoStackRef = useRef<HistoryEntry[]>([])
 
   // The "before" pixels of the layers this stroke has touched so far. Built up
   // lazily as the stroke reaches each layer and pushed on stroke end, so a
@@ -129,10 +121,6 @@ export default function Canvas({
   const snapshotLayer = (layer: DrawingLayer): ImageData =>
     layer.ctx.getImageData(0, 0, layer.canvas.width, layer.canvas.height)
 
-  // Capture the current pixels of every layer (used by clear()).
-  const captureAllLayers = (): HistoryEntry =>
-    new Map(layers.map((layer) => [layer.id, snapshotLayer(layer)]))
-
   // Restore a history snapshot - only the layers it contains are touched.
   const restoreState = (state: HistoryEntry) => {
     state.forEach((imageData, layerId) => {
@@ -143,17 +131,9 @@ export default function Canvas({
     })
   }
 
-  const pushCapped = (stack: HistoryEntry[], entry: HistoryEntry) => {
-    stack.push(entry)
-    if (stack.length > MAX_HISTORY) stack.shift()
-  }
-
   // Record a layer's pre-stroke pixels the first time this stroke touches it.
   const rememberLayerForUndo = (layer: DrawingLayer) => {
-    if (!pendingUndoRef.current) {
-      pendingUndoRef.current = new Map()
-      redoStackRef.current = [] // a new action invalidates the redo stack
-    }
+    pendingUndoRef.current ??= new Map()
     if (!pendingUndoRef.current.has(layer.id)) {
       pendingUndoRef.current.set(layer.id, snapshotLayer(layer))
     }
@@ -164,50 +144,19 @@ export default function Canvas({
     const pending = pendingUndoRef.current
     pendingUndoRef.current = null
     if (!pending || pending.size === 0) return false
-    pushCapped(undoStackRef.current, pending)
+    undoStackRef.current.push(pending)
+    if (undoStackRef.current.length > MAX_HISTORY) undoStackRef.current.shift()
     return true
   }
 
-  /**
-   * Move one step between the two history stacks: pop the snapshot to restore,
-   * push the current pixels of exactly the layers it will change onto the
-   * other stack, then restore. Undo and redo are the same operation with the
-   * stacks swapped.
-   */
-  const stepHistory = (from: HistoryEntry[], to: HistoryEntry[]) => {
-    const stateToRestore = from.pop()
-    if (!stateToRestore) return
-
-    const current: HistoryEntry = new Map()
-    stateToRestore.forEach((_, layerId) => {
-      const layer = layerById.get(layerId)
-      if (layer) current.set(layerId, snapshotLayer(layer))
-    })
-    pushCapped(to, current)
-
-    restoreState(stateToRestore)
-    onHistoryChange?.()
-  }
-
   useImperativeHandle(ref, () => ({
-    undo: () => stepHistory(undoStackRef.current, redoStackRef.current),
-    redo: () => stepHistory(redoStackRef.current, undoStackRef.current),
-    canUndo: () => undoStackRef.current.length > 0,
-    canRedo: () => redoStackRef.current.length > 0,
-    clear: () => {
-      // Clearing touches every layer, so snapshot all of them.
-      pushCapped(undoStackRef.current, captureAllLayers())
-      redoStackRef.current = []
-
-      // Clear all layers and restore the white mask background.
-      layers.forEach((layer) => {
-        layer.ctx.clearRect(0, 0, layer.canvas.width, layer.canvas.height)
-        // Restore the white mask pixels that define the drawable region.
-        layer.ctx.putImageData(layer.mask, 0, 0)
-      })
-
+    undo: () => {
+      const before = undoStackRef.current.pop()
+      if (!before) return
+      restoreState(before)
       onHistoryChange?.()
     },
+    canUndo: () => undoStackRef.current.length > 0,
     saveToCanvas: (outlineImage?: HTMLImageElement) => {
       if (layers.length === 0) return null
 
@@ -260,9 +209,8 @@ export default function Canvas({
       container.appendChild(layer.canvas)
     })
 
-    // Reset undo/redo stacks when the layer set changes (new image)
+    // Reset the undo history when the layer set changes (new image)
     undoStackRef.current = []
-    redoStackRef.current = []
     pendingUndoRef.current = null
 
     // Cleanup: remove canvases when the component unmounts or layers change
@@ -313,12 +261,6 @@ export default function Canvas({
     ctx.lineWidth = brushSize
     ctx.lineJoin = "round"
     ctx.lineCap = "round"
-
-    // Apply shadow for soft brush (but not for eraser)
-    if (brushType === "soft" && !isEraser) {
-      ctx.shadowBlur = brushSize * 0.5
-      ctx.shadowColor = color
-    }
   }
 
   // Draw a single dot on a layer, in layer-local coordinates.
@@ -327,10 +269,6 @@ export default function Canvas({
     const color = isEraser ? ERASER_COLOR : fillColor
     drawStrokeWithClipping(layer.ctx, (ctx) => {
       ctx.fillStyle = color
-      if (brushType === "soft" && !isEraser) {
-        ctx.shadowBlur = brushSize * 0.5
-        ctx.shadowColor = color
-      }
       ctx.beginPath()
       ctx.arc(x - layer.offsetX, y - layer.offsetY, brushSize / 2, 0, Math.PI * 2)
       ctx.fill()
@@ -364,7 +302,7 @@ export default function Canvas({
     x1: number,
     y1: number
   ) => {
-    const pad = brushSize // generous padding for line width + soft-brush blur
+    const pad = brushSize // generous padding for the line width
     return (
       Math.min(x0, x1) - pad <= layer.offsetX + layer.width &&
       Math.max(x0, x1) + pad >= layer.offsetX &&
@@ -428,12 +366,7 @@ export default function Canvas({
     // stroke's history entry). One arc fill is not worth deferring.
     paintDot(coords.x, coords.y, targetLayer)
 
-    const soundKind: StrokeSoundKind = isEraser
-      ? "swish"
-      : brushType === "soft"
-        ? "pad"
-        : "pluck"
-    startStrokeSound(soundKind, fillColor, heightFraction(coords.y))
+    startStrokeSound(isEraser ? "swish" : "pluck", fillColor, heightFraction(coords.y))
   }
 
   const handleMove = (input: DrawInput) => {

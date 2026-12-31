@@ -1,4 +1,8 @@
-/** LK-3: the app's colours, shared with Schooltje and Puzzeltjes. Copied from Schooltje, where the LK numbers are explained (SPEC.md); `@theme` in app/globals.css names the same ones. */
+/*
+ * LK-3: the colours of Schooltje, Kleurtje and Puzzeltjes. The same file is in all three apps:
+ * change it here in Schooltje and copy it. The stylesheet names the same ones (`:root` or
+ * `@theme`; in Schooltje checked by colours.test.ts).
+ */
 export const COLOURS = {
   /** Digits, letters, dots, text, and faces and other small details in pictures. */
   dark: '#2b2d42',
@@ -33,5 +37,5 @@ export const COLOURS = {
 /** The title's letters, the confetti and the balloons, in this order. */
 export const FESTIVE: readonly string[] = [COLOURS.red, COLOURS.orange, COLOURS.yellow, COLOURS.green, COLOURS.blue, COLOURS.pink]
 
-/** A button's colours (LK-3, LK-8): white on each is at least 3 : 1. Blue is home, green done or go, red deleting, pink anything else. */
+/** A button's colours (LK-3, LK-8): white on each is at least 3 : 1. Blue is home and most others, green done, go or save, red deleting, pink only a new name (Schooltje). */
 export const BUTTONS: readonly string[] = [COLOURS.red, COLOURS['deep-green'], COLOURS['deep-blue'], COLOURS['deep-pink']]

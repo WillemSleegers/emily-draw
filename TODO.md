@@ -31,15 +31,24 @@ The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 
 - No dark lines in the interface: flat, rounded shapes in the shared colours (`look/colours.ts`). The
   pictures keep theirs: they are what is coloured in, and region detection needs them.
-- Buttons are solid circles with a white icon, as in Schooltje since 2026-12-30 (cream ones were in the
-  first mock-ups). Blue is home, red clears, green saves, pink undoes and redoes.
-- Settings (the brushes, the eraser, inside the lines or anywhere, sound) are neutral grey `#8d93a1`: pink
-  everywhere was too much (Willem).
-- Chosen: a blue ring, round a brush and round a colour, as in Puzzeltjes (Willem). Sand, cream, a dark dot,
-  and a bigger button were the other options. The solid brush, the soft brush and the eraser are one choice.
+- Buttons are solid circles with a white icon, 76 px, 16 px from the edges, as in the other two apps. All blue,
+  but green saves. Grey settings were not childlike, and a colour per group made it a heap of coloured buttons
+  (Willem, 2026-12-30).
+- Eight buttons instead of 14 (Willem, 2026-12-31): one choice, a small, medium or large brush or the eraser,
+  and one button for inside the lines or anywhere. Gone: redo, the bin (open the picture again to start over),
+  the sound button (the iPad's volume does that) and the soft brush. All colours stay; eleven without scrolling
+  was the other option.
+- The buttons are grouped by space alone (a cream box round everything to paint with was tried); the paint
+  colours have a cream tray of their own.
+- Chosen: a brush or the eraser is solid blue, the others cream; a paint colour has a blue ring. The eraser
+  has one size, that of the medium brush.
+- White page, cream boxes, blue buttons, as in the other two apps: the tray, the frame and the brushes that aren't
+  chosen are the light cream. Tried: the darker beige as a frame (didn't fit with the blue) and pale blue (the
+  other apps don't have it; Willem, 2026-12-31).
 - The house is top left, apart from the rest, so it isn't tapped by accident (Willem).
-- Icons (`look/Icon.tsx`): Schooltje's set, `pencil` (loading) and `sad` from Puzzeltjes, and seven new ones: redo,
-  sound-off, bin, save (a picture with an arrow), eraser, inside and outside (hearts). Lucide is gone, and
+- Icons (`look/Icon.tsx`): Schooltje's set, `pencil` (loading) and `sad` from Puzzeltjes, and four new ones:
+  save (a picture with an arrow), eraser, inside and outside (a scribble that stays in a circle or runs
+  out of it; first hearts, Willem didn't like them). Lucide is gone, and
   so are the shadcn/ui parts, which nothing used any more.
 - Nothing lies on the picture. Upright the brushes have their own row below it; they used to fall off
   the screen.
@@ -48,8 +57,7 @@ The rules are in the `schooltje` repo, `SPEC.md`: LK-3, LK-7, LK-8 and HOME-1.
 Still to do:
 
 - [ ] Approve it on the iPad.
-- [ ] Take the seven new icons over in Schooltje's `Icon.tsx`, and write in LK-3 what chosen looks like here and
-      that settings are neutral grey.
+- [ ] Write in LK-3 what chosen looks like here (part 3 in Schooltje's list).
 - [ ] The home-screen icon still has dark lines: redraw it together with those of Schooltje and Puzzeltjes.
 - [ ] Own simple shapes (`basic-shapes`): redraw them with a thick, rounded line. Check region
       detection afterwards.
@@ -58,8 +66,7 @@ Still to do:
 
 ### Drawing correctness
 
-- [ ] Soft brush blur is hard-clipped at region edges by the 0/255 mask alpha;
-      threshold-128 against anti-aliased outlines also gives ragged edges.
+- [ ] Threshold-128 against anti-aliased outlines gives ragged region edges.
       Fixing it properly means an anti-aliased (grayscale-alpha) mask instead of
       a binary one.
 - [ ] No palm rejection — `event.touches[0]` lets a resting palm hijack drawing.
@@ -81,9 +88,6 @@ Still to do:
 - [ ] **Reconsider N stacked DOM canvases.** 326 absolutely-positioned canvases
       is a lot of compositor layers. Desktop holds ~120fps, so this is
       speculative until measured on the iPad.
-- [ ] **`clear()` still snapshots every layer** (~18 MB) into one undo entry.
-      Fine for a rare action, but 30 clears would pin ~540 MB. Consider capping
-      full-image entries separately from stroke entries.
 
 ### Code quality
 
