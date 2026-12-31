@@ -102,6 +102,13 @@ const DRAWN = {
   ),
   play: <path d="M15 9L39 24L15 39Z" {...flat(white)} strokeWidth={7} />,
   cross: <path d="M12 12L36 36M36 12L12 36" stroke={white} strokeWidth={9} />,
+  gear: (
+    <>
+      <path d="M24 5V43M5 24H43M10.6 10.6L37.4 37.4M37.4 10.6L10.6 37.4" stroke={white} strokeWidth={7.5} />
+      <circle cx={24} cy={24} r={13} fill={white} />
+      <circle cx={24} cy={24} r={6} fill={HOLE} />
+    </>
+  ),
   // Not on a button, so in the pictures' colours.
   pencil: (
     <g transform="rotate(45 24 24)">
